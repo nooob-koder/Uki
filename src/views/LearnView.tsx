@@ -7,12 +7,14 @@ import {
   ChevronDown,
   Circle,
   Clock,
+  Repeat,
 } from 'lucide-react';
-import { LESSONS, LessonStep } from '../data/lessons';
+import { LESSONS, LessonStep, WEEK2_LOOP_FOCUSES } from '../data/lessons';
 import { CHORDS } from '../data/chords';
 import { strumChord } from '../audio/ukuleleSynth';
 import { TabId } from '../components/BottomNav';
 import { PracticeSyncCard } from '../components/PracticeSyncCard';
+import { SwitchCounterDrill } from '../components/SwitchCounterDrill';
 import {
   getCompletedLessonIds,
   loadSyncStore,
@@ -34,6 +36,7 @@ export function LearnView({ onOpenChord, onNavigateTab }: LearnViewProps) {
   const [store, setStore] = useState<LocalSyncStore>(() => loadSyncStore());
   const [isSyncing, setIsSyncing] = useState<boolean>(false);
   const [syncFeedback, setSyncFeedback] = useState<SyncResult | null>(null);
+  const [showWeek2Loop, setShowWeek2Loop] = useState<boolean>(false);
   const [expandedId, setExpandedId] = useState<string>(() => {
     const initialIds = getCompletedLessonIds(loadSyncStore());
     const firstIncomplete = LESSONS.find(
@@ -65,8 +68,8 @@ export function LearnView({ onOpenChord, onNavigateTab }: LearnViewProps) {
     setStore((prev) => setLessonCompleted(prev, lessonId, !currentlyDone));
   };
 
-  const handleLogMinutes = (minutes: number) => {
-    setStore((prev) => logPracticeSession(prev, minutes, 'manual'));
+  const handleLogMinutes = (minutes: number, note?: string) => {
+    setStore((prev) => logPracticeSession(prev, minutes, 'manual', note));
   };
 
   const handleChangeSyncCode = (code: string) => {
@@ -94,6 +97,9 @@ export function LearnView({ onOpenChord, onNavigateTab }: LearnViewProps) {
   const completedCount = completedIds.length;
   const totalCount = LESSONS.length;
   const progressPercent = Math.round((completedCount / totalCount) * 100);
+  const allStarterCompleted = completedCount >= totalCount;
+  const week2Visible = allStarterCompleted || showWeek2Loop;
+  const dailyFocusIndex = new Date().getDay() % WEEK2_LOOP_FOCUSES.length;
 
   const handleChordTap = (chordId: string) => {
     const found = CHORDS.find((c) => c.id === chordId);
@@ -318,6 +324,110 @@ export function LearnView({ onOpenChord, onNavigateTab }: LearnViewProps) {
           );
         })}
       </section>
+
+      {/* Week 2+ Ongoing Loop */}
+      <section className="space-y-3" aria-label="Week 2+ ongoing practice loop">
+        {!allStarterCompleted && (
+          <div className="flex items-center justify-between px-1">
+            <span className="font-mono text-[11px] text-stoneDim">
+              Finished early? Preview what comes after Day 5.
+            </span>
+            <button
+              type="button"
+              onClick={() => setShowWeek2Loop((prev) => !prev)}
+              aria-expanded={week2Visible}
+              className={`inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors ${
+                week2Visible
+                  ? 'border-spruce/50 bg-spruce/15 text-amberGlow'
+                  : 'border-hairline bg-charcoal text-stoneMuted hover:border-stoneDim hover:text-ivory'
+              }`}
+            >
+              <Repeat className="h-3 w-3" />
+              {week2Visible ? 'Hide Week 2+' : 'Week 2+ Loop'}
+            </button>
+          </div>
+        )}
+
+        <AnimatePresence initial={false}>
+          {week2Visible && (
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="rounded-3xl border border-hairline bg-charcoal p-5 sm:p-6 will-change-transform"
+            >
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-spruce">
+                    Week 2+ Loop
+                  </span>
+                  <h3 className="mt-1 font-display text-2xl font-semibold tracking-tight text-ivory">
+                    Three rotating daily focuses.
+                  </h3>
+                </div>
+                <span className="inline-flex h-7 items-center gap-1.5 rounded-full border border-hairline bg-obsidian px-3 font-mono text-[11px] text-amberGlow">
+                  <Repeat className="h-3 w-3 text-spruce" />
+                  Today: {WEEK2_LOOP_FOCUSES[dailyFocusIndex].slotLabel}
+                </span>
+              </div>
+
+              <div className="mt-4 space-y-2.5">
+                {WEEK2_LOOP_FOCUSES.map((focus, idx) => {
+                  const isToday = idx === dailyFocusIndex;
+                  return (
+                    <div
+                      key={focus.id}
+                      className={`rounded-2xl border px-4 py-3.5 transition-colors ${
+                        isToday
+                          ? 'border-spruce/50 bg-espresso'
+                          : 'border-hairline bg-obsidian/70'
+                      }`}
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-spruce">
+                            {focus.slotLabel}
+                          </span>
+                          <span className="inline-flex items-center gap-1 font-mono text-[10px] text-stoneDim">
+                            <Clock className="h-3 w-3" />
+                            {focus.duration}
+                          </span>
+                          {isToday && (
+                            <span className="rounded-full border border-amberGlow/40 bg-amberGlow/10 px-2 py-0.5 font-mono text-[10px] text-amberGlow">
+                              Today&apos;s pick
+                            </span>
+                          )}
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => onNavigateTab(focus.suggestedTab)}
+                          className="inline-flex h-7 items-center gap-1 rounded-full border border-hairline bg-obsidian px-3 text-xs font-medium text-amberGlow transition-colors hover:border-amberGlow/60 hover:text-ivory"
+                        >
+                          {focus.ctaLabel}
+                          <ArrowRight className="h-3 w-3" />
+                        </button>
+                      </div>
+                      <h4 className="mt-1.5 font-display text-lg font-semibold text-ivory">
+                        {focus.title}
+                      </h4>
+                      <p className="mt-1 text-xs leading-relaxed text-stoneMuted">
+                        {focus.summary}
+                      </p>
+                      <p className="mt-1.5 font-mono text-[11px] text-stoneDim">
+                        Cue: {focus.cue}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </section>
+
+      {/* Optional 60-Second Switch Counter Drill */}
+      <SwitchCounterDrill onLogDrill={handleLogMinutes} />
 
       {/* Subtle version & build indicator */}
       <footer className="flex flex-wrap items-center justify-between gap-2 px-2 pt-2 font-mono text-[10px] tracking-wider text-stoneDim/80">

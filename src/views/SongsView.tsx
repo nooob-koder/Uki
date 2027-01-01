@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Bookmark,
   Minus,
   Pause,
   Play,
@@ -18,6 +19,11 @@ import {
 import { CHORDS, ChordDefinition } from '../data/chords';
 import { strumChord } from '../audio/ukuleleSynth';
 import { ChordDiagram } from '../components/ChordDiagram';
+import {
+  loadSyncStore,
+  LocalSyncStore,
+  updateSongPreference,
+} from '../data/syncStore';
 
 type FontScale = 'sm' | 'md' | 'lg';
 
@@ -43,8 +49,9 @@ const FONT_SCALE_CLASSES: Record<
 };
 
 export function SongsView() {
+  const [store, setStore] = useState<LocalSyncStore>(() => loadSyncStore());
   const [selectedSongId, setSelectedSongId] = useState<string>(SONGS[0].id);
-  const [transpose, setTranspose] = useState<number>(0);
+  const [showBookmarkedOnly, setShowBookmarkedOnly] = useState<boolean>(false);
   const [fontScale, setFontScale] = useState<FontScale>('md');
   const [isScrolling, setIsScrolling] = useState<boolean>(false);
   const [scrollSpeed, setScrollSpeed] = useState<number>(1.0);
@@ -53,8 +60,37 @@ export function SongsView() {
   const speedRef = useRef(scrollSpeed);
   speedRef.current = scrollSpeed;
 
+  const songPrefs = store.payload.songPreferences;
+  const bookmarkedCount = useMemo(
+    () => SONGS.filter((s) => songPrefs[s.id]?.bookmarked).length,
+    [songPrefs]
+  );
+
+  const visibleSongs = showBookmarkedOnly
+    ? SONGS.filter((s) => songPrefs[s.id]?.bookmarked)
+    : SONGS;
+
   const song: Song =
-    SONGS.find((s) => s.id === selectedSongId) ?? SONGS[0];
+    visibleSongs.find((s) => s.id === selectedSongId) ??
+    SONGS.find((s) => s.id === selectedSongId) ??
+    SONGS[0];
+
+  const currentPref = songPrefs[song.id];
+  const transpose = currentPref?.transpose ?? 0;
+  const isBookmarked = Boolean(currentPref?.bookmarked);
+
+  const updateTranspose = (nextTranspose: number) => {
+    const clamped = Math.max(-6, Math.min(6, nextTranspose));
+    setStore((prev) =>
+      updateSongPreference(prev, song.id, { transpose: clamped })
+    );
+  };
+
+  const toggleBookmark = () => {
+    setStore((prev) =>
+      updateSongPreference(prev, song.id, { bookmarked: !isBookmarked })
+    );
+  };
 
   const uniqueChords = useMemo(
     () => getUniqueChords(song, transpose),
@@ -103,7 +139,6 @@ export function SongsView() {
 
   const handleSelectSong = (nextId: string) => {
     setSelectedSongId(nextId);
-    setTranspose(0);
     setIsScrolling(false);
     setPreviewChordName(null);
   };
@@ -121,9 +156,30 @@ export function SongsView() {
   return (
     <div className="space-y-6">
       {/* Song Selector Strip */}
-      <section className="flex gap-2.5 overflow-x-auto pb-1">
-        {SONGS.map((item) => {
+      <section className="flex items-stretch gap-2.5 overflow-x-auto pb-1">
+        {bookmarkedCount > 0 && (
+          <button
+            type="button"
+            onClick={() => setShowBookmarkedOnly((prev) => !prev)}
+            aria-pressed={showBookmarkedOnly}
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-2xl border px-3.5 py-2 text-xs font-medium transition-colors ${
+              showBookmarkedOnly
+                ? 'border-amberGlow/70 bg-spruce/15 text-amberGlow'
+                : 'border-hairline bg-charcoal text-stoneMuted hover:border-stoneDim hover:text-ivory'
+            }`}
+          >
+            <Bookmark
+              className="h-3.5 w-3.5"
+              fill={showBookmarkedOnly ? 'currentColor' : 'none'}
+            />
+            Saved ({bookmarkedCount})
+          </button>
+        )}
+
+        {visibleSongs.map((item) => {
           const active = item.id === song.id;
+          const saved = Boolean(songPrefs[item.id]?.bookmarked);
+          const savedTranspose = songPrefs[item.id]?.transpose ?? 0;
           return (
             <button
               key={item.id}
@@ -135,11 +191,20 @@ export function SongsView() {
                   : 'border-hairline bg-charcoal text-stoneMuted hover:border-stoneDim hover:text-ivory'
               }`}
             >
-              <div className="font-display text-base font-semibold whitespace-nowrap">
-                {item.title}
+              <div className="flex items-center gap-1.5 font-display text-base font-semibold whitespace-nowrap">
+                <span>{item.title}</span>
+                {saved && (
+                  <Bookmark
+                    className="h-3 w-3 shrink-0 text-amberGlow"
+                    fill="currentColor"
+                  />
+                )}
               </div>
               <div className="mt-0.5 font-mono text-[10px] text-stoneDim">
                 {item.timeSignature} · {item.bpm} BPM · Key of {item.key}
+                {savedTranspose !== 0
+                  ? ` (${savedTranspose > 0 ? `+${savedTranspose}` : savedTranspose})`
+                  : ''}
               </div>
             </button>
           );
@@ -161,23 +226,42 @@ export function SongsView() {
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setIsScrolling((prev) => !prev)}
-            className="inline-flex items-center gap-2 rounded-full bg-spruce px-5 py-2.5 text-sm font-medium text-obsidian transition-colors hover:bg-amberGlow active:scale-[0.98]"
-          >
-            {isScrolling ? (
-              <>
-                <Pause className="h-4 w-4" strokeWidth={2.2} />
-                Pause Scroll
-              </>
-            ) : (
-              <>
-                <Play className="h-4 w-4" strokeWidth={2.2} />
-                Auto-Scroll
-              </>
-            )}
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleBookmark}
+              aria-pressed={isBookmarked}
+              aria-label={isBookmarked ? 'Remove bookmark' : 'Bookmark song'}
+              className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors ${
+                isBookmarked
+                  ? 'border-amberGlow/60 bg-spruce/15 text-amberGlow'
+                  : 'border-hairline bg-obsidian text-stoneMuted hover:border-stoneDim hover:text-ivory'
+              }`}
+            >
+              <Bookmark
+                className="h-4 w-4"
+                fill={isBookmarked ? 'currentColor' : 'none'}
+              />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsScrolling((prev) => !prev)}
+              className="inline-flex items-center gap-2 rounded-full bg-spruce px-5 py-2.5 text-sm font-medium text-obsidian transition-colors hover:bg-amberGlow active:scale-[0.98]"
+            >
+              {isScrolling ? (
+                <>
+                  <Pause className="h-4 w-4" strokeWidth={2.2} />
+                  Pause Scroll
+                </>
+              ) : (
+                <>
+                  <Play className="h-4 w-4" strokeWidth={2.2} />
+                  Auto-Scroll
+                </>
+              )}
+            </button>
+          </div>
         </div>
 
         {/* Transpose, Speed & Font Size Row */}
@@ -189,7 +273,7 @@ export function SongsView() {
             </span>
             <button
               type="button"
-              onClick={() => setTranspose((t) => Math.max(-6, t - 1))}
+              onClick={() => updateTranspose(transpose - 1)}
               aria-label="Transpose down one semitone"
               className="flex h-7 w-7 items-center justify-center rounded-full text-stoneMuted hover:bg-hairline hover:text-ivory"
             >
@@ -200,7 +284,7 @@ export function SongsView() {
             </span>
             <button
               type="button"
-              onClick={() => setTranspose((t) => Math.min(6, t + 1))}
+              onClick={() => updateTranspose(transpose + 1)}
               aria-label="Transpose up one semitone"
               className="flex h-7 w-7 items-center justify-center rounded-full text-stoneMuted hover:bg-hairline hover:text-ivory"
             >
@@ -209,7 +293,7 @@ export function SongsView() {
             {transpose !== 0 && (
               <button
                 type="button"
-                onClick={() => setTranspose(0)}
+                onClick={() => updateTranspose(0)}
                 aria-label="Reset transpose"
                 className="flex h-7 w-7 items-center justify-center rounded-full text-stoneDim hover:text-ivory"
               >

@@ -3,6 +3,7 @@ import { Lock, Mic, MicOff, Unlock, Volume2 } from 'lucide-react';
 import { OPEN_FREQUENCIES, STRING_NAMES } from '../data/chords';
 import { playString } from '../audio/ukuleleSynth';
 import { detectPitch, PitchReading } from '../audio/pitchDetector';
+import { recordPracticeMinutes } from '../data/syncStore';
 
 type MicStatus =
   | 'idle'
@@ -25,6 +26,7 @@ export function TunerView() {
   const streamRef = useRef<MediaStream | null>(null);
   const rafRef = useRef<number | null>(null);
   const bufferRef = useRef<Float32Array<ArrayBuffer> | null>(null);
+  const sessionStartRef = useRef<number | null>(null);
   const modeRef = useRef(mode);
   const lockedStringRef = useRef(lockedString);
   const toneTimerRef = useRef<number | null>(null);
@@ -44,6 +46,13 @@ export function TunerView() {
     if (audioCtxRef.current) {
       void audioCtxRef.current.close();
       audioCtxRef.current = null;
+    }
+    if (sessionStartRef.current !== null) {
+      const elapsedSec = (Date.now() - sessionStartRef.current) / 1000;
+      sessionStartRef.current = null;
+      if (elapsedSec >= 30) {
+        recordPracticeMinutes(Math.max(1, Math.round(elapsedSec / 60)), 'tuner');
+      }
     }
     analyserRef.current = null;
     bufferRef.current = null;
@@ -103,6 +112,7 @@ export function TunerView() {
       audioCtxRef.current = ctx;
       analyserRef.current = analyser;
       bufferRef.current = new Float32Array(new ArrayBuffer(analyser.fftSize * 4));
+      sessionStartRef.current = Date.now();
       setStatus('listening');
 
       const tick = () => {

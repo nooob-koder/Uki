@@ -11,49 +11,83 @@ import { LESSONS, LessonStep } from '../data/lessons';
 import { CHORDS } from '../data/chords';
 import { strumChord } from '../audio/ukuleleSynth';
 import { TabId } from '../components/BottomNav';
-
-const STORAGE_KEY = 'uki-completed-lessons-v1';
+import { PracticeSyncCard } from '../components/PracticeSyncCard';
+import {
+  getCompletedLessonIds,
+  loadSyncStore,
+  LocalSyncStore,
+  logPracticeSession,
+  probeServerHealth,
+  saveSyncStore,
+  setLessonCompleted,
+  SyncResult,
+  syncWithServer,
+} from '../data/syncStore';
 
 interface LearnViewProps {
   onOpenChord: (chordId: string) => void;
   onNavigateTab: (tab: TabId) => void;
 }
 
-function loadCompletedLessons(): string[] {
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed)
-      ? parsed.filter((item): item is string => typeof item === 'string')
-      : [];
-  } catch {
-    return [];
-  }
-}
-
 export function LearnView({ onOpenChord, onNavigateTab }: LearnViewProps) {
-  const [completedIds, setCompletedIds] = useState<string[]>(loadCompletedLessons);
+  const [store, setStore] = useState<LocalSyncStore>(() => loadSyncStore());
+  const [isSyncing, setIsSyncing] = useState<boolean>(false);
+  const [syncFeedback, setSyncFeedback] = useState<SyncResult | null>(null);
   const [expandedId, setExpandedId] = useState<string>(() => {
-    const saved = loadCompletedLessons();
-    const firstIncomplete = LESSONS.find((lesson) => !saved.includes(lesson.id));
+    const initialIds = getCompletedLessonIds(loadSyncStore());
+    const firstIncomplete = LESSONS.find(
+      (lesson) => !initialIds.includes(lesson.id)
+    );
     return firstIncomplete?.id ?? LESSONS[0].id;
   });
 
   useEffect(() => {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(completedIds));
-    } catch {
-      // Ignore storage quota or privacy-mode errors.
-    }
-  }, [completedIds]);
+    let active = true;
+    void probeServerHealth().then((mode) => {
+      if (!active) return;
+      setStore((prev) => {
+        if (prev.syncMode === mode) return prev;
+        const next: LocalSyncStore = { ...prev, syncMode: mode };
+        saveSyncStore(next);
+        return next;
+      });
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const completedIds = getCompletedLessonIds(store);
 
   const toggleComplete = (lessonId: string) => {
-    setCompletedIds((prev) =>
-      prev.includes(lessonId)
-        ? prev.filter((id) => id !== lessonId)
-        : [...prev, lessonId]
-    );
+    const currentlyDone = completedIds.includes(lessonId);
+    setStore((prev) => setLessonCompleted(prev, lessonId, !currentlyDone));
+  };
+
+  const handleLogMinutes = (minutes: number) => {
+    setStore((prev) => logPracticeSession(prev, minutes, 'manual'));
+  };
+
+  const handleChangeSyncCode = (code: string) => {
+    setStore((prev) => {
+      const next: LocalSyncStore = { ...prev, syncCode: code };
+      saveSyncStore(next);
+      return next;
+    });
+    if (syncFeedback) setSyncFeedback(null);
+  };
+
+  const handleSyncNow = async (pin?: string) => {
+    setIsSyncing(true);
+    const latestStore = loadSyncStore();
+    const mergedRequestStore: LocalSyncStore = {
+      ...latestStore,
+      syncCode: store.syncCode,
+    };
+    const result = await syncWithServer(mergedRequestStore, pin);
+    setStore(result.store);
+    setSyncFeedback(result);
+    setIsSyncing(false);
   };
 
   const completedCount = completedIds.length;
@@ -121,6 +155,18 @@ export function LearnView({ onOpenChord, onNavigateTab }: LearnViewProps) {
           />
         </div>
       </section>
+
+      {/* Practice Streak & Cross-Device Sync */}
+      <PracticeSyncCard
+        store={store}
+        completedLessonsCount={completedCount}
+        totalLessonsCount={totalCount}
+        isSyncing={isSyncing}
+        syncFeedback={syncFeedback}
+        onLogMinutes={handleLogMinutes}
+        onChangeSyncCode={handleChangeSyncCode}
+        onSyncNow={(pin) => void handleSyncNow(pin)}
+      />
 
       {/* Day-by-Day Lessons */}
       <section className="space-y-3" aria-label="Beginner lessons">

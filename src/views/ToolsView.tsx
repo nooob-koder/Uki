@@ -15,6 +15,7 @@ import {
   playMetronomeClick,
   playStrumCue,
 } from '../audio/ukuleleSynth';
+import { recordPracticeMinutes } from '../data/syncStore';
 
 type TimeSignature = '4/4' | '3/4';
 type StrumStep = 'D' | 'U' | 'M' | '-';
@@ -80,6 +81,7 @@ export function ToolsView() {
   const nextNoteTimeRef = useRef<number>(0);
   const stepIndexRef = useRef<number>(0);
   const tapTimesRef = useRef<number[]>([]);
+  const sessionStartRef = useRef<number | null>(null);
   const bpmRef = useRef(bpm);
   const timeSigRef = useRef(timeSignature);
   const patternRef = useRef(selectedPattern);
@@ -94,6 +96,13 @@ export function ToolsView() {
     if (schedulerTimerRef.current !== null) {
       window.clearInterval(schedulerTimerRef.current);
       schedulerTimerRef.current = null;
+    }
+    if (sessionStartRef.current !== null) {
+      const elapsedSec = (Date.now() - sessionStartRef.current) / 1000;
+      sessionStartRef.current = null;
+      if (elapsedSec >= 30) {
+        recordPracticeMinutes(Math.max(1, Math.round(elapsedSec / 60)), 'metronome');
+      }
     }
     setIsPlaying(false);
     setCurrentStep(-1);
@@ -111,6 +120,7 @@ export function ToolsView() {
     const ctx = getSharedAudioContext();
     nextNoteTimeRef.current = ctx.currentTime + 0.05;
     stepIndexRef.current = 0;
+    sessionStartRef.current = Date.now();
     setIsPlaying(true);
 
     const scheduleAheadTime = 0.1;

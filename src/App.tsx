@@ -48,11 +48,11 @@ export function App() {
         {/* Minimal top header */}
         <header className="relative z-10 mx-auto flex w-full max-w-4xl items-center px-5 pb-3 pt-[max(1.25rem,env(safe-area-inset-top))] sm:px-6 sm:pt-7">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-hairline bg-charcoal">
+            <div className="h-9 w-9 shrink-0 overflow-hidden rounded-full border border-hairline bg-obsidian">
               <img
-                src="/icons/uki-icon.svg"
+                src="/icons/icon-192.png"
                 alt="Uki mark"
-                className="h-6 w-6 rounded-md"
+                className="h-full w-full object-cover"
               />
             </div>
             <div className="leading-none">

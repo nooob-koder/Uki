@@ -75,11 +75,20 @@ export function InstallBanner() {
       aria-label="Install Uki app"
       className="mb-4 flex items-center justify-between gap-3 rounded-2xl border border-hairline bg-charcoal px-4 py-3"
     >
-      <div className="min-w-0">
-        <p className="text-xs font-medium text-ivory">Install Uki</p>
-        <p className="truncate text-[11px] text-stoneMuted">
-          Add to your home screen for offline practice.
-        </p>
+      <div className="flex min-w-0 items-center gap-3">
+        <div className="h-9 w-9 shrink-0 overflow-hidden rounded-full border border-hairline bg-obsidian">
+          <img
+            src="/icons/icon-192.png"
+            alt="Uki"
+            className="h-full w-full object-cover"
+          />
+        </div>
+        <div className="min-w-0">
+          <p className="text-xs font-medium text-ivory">Install Uki</p>
+          <p className="truncate text-[11px] text-stoneMuted">
+            Add to your home screen for offline practice.
+          </p>
+        </div>
       </div>
 
       <div className="flex shrink-0 items-center gap-1.5">

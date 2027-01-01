@@ -5,6 +5,7 @@ import { LearnView } from './views/LearnView';
 import { TunerView } from './views/TunerView';
 import { ToolsView } from './views/ToolsView';
 import { SongsView } from './views/SongsView';
+import { InstallBanner } from './components/InstallBanner';
 
 const TAB_TITLES: Record<TabId, { heading: string; subtitle: string }> = {
   learn: {
@@ -74,6 +75,7 @@ export function App() {
 
       {/* Main content */}
       <main className="relative z-10 mx-auto w-full max-w-4xl px-5 pb-32 pt-3 sm:px-6">
+        <InstallBanner />
         {activeTab === 'chords' && (
           <ChordsView initialChordId={focusedChordId} />
         )}

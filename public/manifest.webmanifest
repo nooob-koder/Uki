@@ -1,10 +1,12 @@
 {
+  "id": "/",
   "name": "Uki — Ukulele Companion",
   "short_name": "Uki",
   "description": "Learn the standard G-C-E-A ukulele from scratch with interactive chord diagrams and acoustic playback.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "any",
   "background_color": "#000000",
   "theme_color": "#000000",
   "categories": ["music", "education"],

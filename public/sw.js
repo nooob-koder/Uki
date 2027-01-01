@@ -1,5 +1,11 @@
-const CACHE_NAME = 'uki-shell-v1';
-const APP_SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icons/uki-icon.svg'];
+const CACHE_NAME = 'uki-shell-v2';
+const APP_SHELL = [
+  '/',
+  '/index.html',
+  '/manifest.webmanifest',
+  '/icons/uki-icon.svg',
+  '/icons/uki-maskable.svg',
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -27,6 +33,9 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+
+  // Never intercept or cache API routes (Neon sync / health checks).
+  if (url.pathname.startsWith('/api/')) return;
 
   if (request.mode === 'navigate') {
     event.respondWith(

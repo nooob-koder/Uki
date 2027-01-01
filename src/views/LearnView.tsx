@@ -308,6 +308,18 @@ export function LearnView({ onOpenChord, onNavigateTab }: LearnViewProps) {
           );
         })}
       </section>
+
+      {/* Subtle version & build indicator */}
+      <footer className="flex flex-wrap items-center justify-between gap-2 px-2 pt-2 font-mono text-[10px] tracking-wider text-stoneDim/80">
+        <span>
+          Uki v{__UKI_VERSION__} · Build {__UKI_BUILD_DATE__}
+        </span>
+        <span>
+          {store.syncMode === 'neon'
+            ? 'Neon Postgres Sync'
+            : 'Offline-first PWA'}
+        </span>
+      </footer>
     </div>
   );
 }

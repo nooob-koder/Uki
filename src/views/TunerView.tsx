@@ -258,7 +258,7 @@ export function TunerView() {
               )}
             </div>
 
-            <div className="mt-2 flex items-center gap-3 font-mono text-xs text-stoneMuted">
+            <div className="mt-2 flex items-center gap-3 font-mono text-xs tabular-nums text-stoneMuted">
               <span>
                 {reading ? `${reading.frequency.toFixed(1)} Hz` : '0.0 Hz'}
               </span>

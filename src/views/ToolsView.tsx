@@ -282,7 +282,7 @@ export function ToolsView() {
             </button>
 
             <div className="min-w-[120px] text-center">
-              <div className="font-display text-6xl font-semibold leading-none tracking-tight text-ivory">
+              <div className="font-display text-6xl font-semibold leading-none tracking-tight tabular-nums text-ivory">
                 {bpm}
               </div>
               <div className="mt-1 font-mono text-[11px] uppercase tracking-[0.16em] text-stoneDim">

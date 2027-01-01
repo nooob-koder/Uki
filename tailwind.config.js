@@ -12,7 +12,7 @@ export default {
         amberGlow: '#F59E0B',
         ivory: '#FAFAF9',
         stoneMuted: '#A8A29E',
-        stoneDim: '#78716C',
+        stoneDim: '#8F8881',
       },
       fontFamily: {
         sans: [

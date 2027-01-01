@@ -81,7 +81,7 @@ export function PracticeSyncCard({
                   Streak
                 </span>
               </div>
-              <div className="mt-1.5 font-display text-3xl font-semibold leading-none text-ivory">
+              <div className="mt-1.5 font-display text-3xl font-semibold leading-none tabular-nums text-ivory">
                 {stats.currentStreak}
                 <span className="ml-0.5 font-sans text-xs font-normal text-stoneDim">
                   d
@@ -96,7 +96,7 @@ export function PracticeSyncCard({
                   Total
                 </span>
               </div>
-              <div className="mt-1.5 font-display text-3xl font-semibold leading-none text-ivory">
+              <div className="mt-1.5 font-display text-3xl font-semibold leading-none tabular-nums text-ivory">
                 {stats.totalMinutes}
                 <span className="ml-0.5 font-sans text-xs font-normal text-stoneDim">
                   m
@@ -111,7 +111,7 @@ export function PracticeSyncCard({
                   Lessons
                 </span>
               </div>
-              <div className="mt-1.5 font-display text-3xl font-semibold leading-none text-ivory">
+              <div className="mt-1.5 font-display text-3xl font-semibold leading-none tabular-nums text-ivory">
                 {completedLessonsCount}
                 <span className="font-sans text-sm font-normal text-stoneDim">
                   /{totalLessonsCount}

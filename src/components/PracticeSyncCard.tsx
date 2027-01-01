@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ChevronDown,
   Cloud,
@@ -190,20 +191,21 @@ export function PracticeSyncCard({
           </div>
         </button>
 
-        {/* Smooth height & opacity collapse transition */}
-        <div
-          id="uki-sync-panel"
-          className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
-            syncExpanded
-              ? 'grid-rows-[1fr] opacity-100'
-              : 'grid-rows-[0fr] opacity-0'
-          }`}
-        >
-          <div className="overflow-hidden">
-            <form
-              onSubmit={handleSubmitSync}
-              className="border-t border-hairline px-5 pb-5 pt-4 sm:px-6 sm:pb-6"
+        {/* Smooth Framer Motion collapse transition */}
+        <AnimatePresence initial={false}>
+          {syncExpanded && (
+            <motion.div
+              id="uki-sync-panel"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+              className="overflow-hidden"
             >
+              <form
+                onSubmit={handleSubmitSync}
+                className="border-t border-hairline px-5 pb-5 pt-4 sm:px-6 sm:pb-6"
+              >
               <p className="text-xs leading-relaxed text-stoneMuted">
                 Use the same code on your phone and tablet to merge streaks,
                 lessons, and song bookmarks. Always saved locally first.
@@ -289,9 +291,10 @@ export function PracticeSyncCard({
                   {isSyncing ? 'Syncing…' : 'Sync now'}
                 </button>
               </div>
-            </form>
-          </div>
-        </div>
+              </form>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </section>
   );

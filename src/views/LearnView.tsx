@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
   Check,
@@ -229,8 +230,16 @@ export function LearnView({ onOpenChord, onNavigateTab }: LearnViewProps) {
                 />
               </button>
 
-              {isExpanded && (
-                <div className="border-t border-hairline/80 px-5 pb-5 pt-4 space-y-4">
+              <AnimatePresence initial={false}>
+                {isExpanded && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                    className="overflow-hidden"
+                  >
+                    <div className="border-t border-hairline/80 px-5 pb-5 pt-4 space-y-4">
                   <p className="text-sm leading-relaxed text-stoneMuted">
                     {lesson.summary}
                   </p>
@@ -302,8 +311,10 @@ export function LearnView({ onOpenChord, onNavigateTab }: LearnViewProps) {
 
                     {renderTabCta(lesson)}
                   </div>
-                </div>
-              )}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </article>
           );
         })}

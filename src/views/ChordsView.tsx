@@ -1,4 +1,5 @@
 import { useEffect, useState, useRef } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowDown, ArrowUp, Hand, Volume2 } from 'lucide-react';
 import {
   CHORD_CATEGORIES,
@@ -66,7 +67,15 @@ export function ChordsView({ initialChordId = null }: ChordsViewProps) {
           className="pointer-events-none absolute -right-16 -top-16 h-52 w-52 rounded-full bg-spruce/10 blur-3xl"
         />
 
-        <div className="relative grid grid-cols-1 gap-6 sm:grid-cols-[220px_1fr] sm:items-center">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={selectedChord.id}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            className="relative grid grid-cols-1 gap-6 sm:grid-cols-[220px_1fr] sm:items-center will-change-transform"
+          >
           {/* Enlarged interactive SVG diagram */}
           <div className="mx-auto w-full max-w-[210px] rounded-2xl border border-hairline bg-obsidian/70 p-3">
             <ChordDiagram
@@ -159,7 +168,8 @@ export function ChordsView({ initialChordId = null }: ChordsViewProps) {
               </button>
             </div>
           </div>
-        </div>
+          </motion.div>
+        </AnimatePresence>
       </section>
 
       {/* Filter bar — single horizontal row, scrollable on narrow viewports */}

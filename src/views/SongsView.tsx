@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   Bookmark,
   Minus,
@@ -369,8 +370,15 @@ export function SongsView() {
         </div>
 
         {/* Inline Chord Diagram Preview */}
-        {previewChordName && (
-          <div className="mt-4 flex items-center justify-between gap-4 rounded-2xl border border-hairline bg-obsidian/90 p-3.5">
+        <AnimatePresence initial={false}>
+          {previewChordName && (
+            <motion.div
+              initial={{ opacity: 0, y: -6, scale: 0.985 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -4, scale: 0.985 }}
+              transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-4 flex items-center justify-between gap-4 rounded-2xl border border-hairline bg-obsidian/90 p-3.5 will-change-transform"
+            >
             {previewChordDef ? (
               <div className="flex items-center gap-4">
                 <div className="w-24 shrink-0">
@@ -410,8 +418,9 @@ export function SongsView() {
             >
               <X className="h-4 w-4" />
             </button>
-          </div>
-        )}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </section>
 
       {/* Chord-Above-Lyric Sheet */}

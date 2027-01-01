@@ -144,6 +144,7 @@ export function SwitchCounterDrill({ onLogDrill }: SwitchCounterDrillProps) {
       {/* Large tactile tap target */}
       <button
         type="button"
+        data-no-swipe
         onClick={handleTapSwitch}
         disabled={isFinished}
         aria-label={`Count clean ${selectedPair.label} switch`}

@@ -49,9 +49,9 @@ export function App() {
       />
 
       {/* Minimal top header */}
-      <header className="relative z-10 mx-auto flex w-full max-w-4xl items-center justify-between px-5 pb-3 pt-[max(1.25rem,env(safe-area-inset-top))] sm:px-6 sm:pt-7">
+      <header className="relative z-10 mx-auto flex w-full max-w-4xl items-center px-5 pb-3 pt-[max(1.25rem,env(safe-area-inset-top))] sm:px-6 sm:pt-7">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-hairline bg-charcoal">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-hairline bg-charcoal">
             <img
               src="/icons/uki-icon.svg"
               alt="Uki mark"
@@ -67,10 +67,6 @@ export function App() {
             </p>
           </div>
         </div>
-
-        <span className="rounded-full border border-hairline bg-charcoal px-3 py-1 font-mono text-[11px] text-stoneMuted">
-          G · C · E · A
-        </span>
       </header>
 
       {/* Main content */}

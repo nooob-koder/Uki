@@ -1,5 +1,6 @@
 export interface LessonStep {
   day: number;
+  dayLabel: string;
   id: string;
   title: string;
   duration: string;
@@ -14,6 +15,7 @@ export const LESSONS: LessonStep[] = [
   {
     id: 'day-1-posture',
     day: 1,
+    dayLabel: '1st Day',
     title: 'Holding & Posture',
     duration: '5 min',
     summary:
@@ -31,6 +33,7 @@ export const LESSONS: LessonStep[] = [
   {
     id: 'day-2-tuning',
     day: 2,
+    dayLabel: '2nd Day',
     title: 'Tuning G-C-E-A',
     duration: '5 min',
     summary:
@@ -48,6 +51,7 @@ export const LESSONS: LessonStep[] = [
   {
     id: 'day-3-first-chords',
     day: 3,
+    dayLabel: '3rd Day',
     title: 'First Chords: C, Am & F',
     duration: '10 min',
     summary:
@@ -65,6 +69,7 @@ export const LESSONS: LessonStep[] = [
   {
     id: 'day-4-g-and-transitions',
     day: 4,
+    dayLabel: '4th Day',
     title: 'Adding G & Smooth Transitions',
     duration: '10 min',
     summary:
@@ -82,6 +87,7 @@ export const LESSONS: LessonStep[] = [
   {
     id: 'day-5-strumming-groove',
     day: 5,
+    dayLabel: '5th Day',
     title: 'First Strumming Groove',
     duration: '10 min',
     summary:
@@ -92,7 +98,7 @@ export const LESSONS: LessonStep[] = [
       'Use your index nail lightly on downstrokes and the pad on upstrokes.',
       'Stay looped on C → G → Am → F until your hand moves automatically.',
     ],
-    practiceGoal: 'Play one full loop of Amazing Grace or Twinkle Twinkle from the Songs tab.',
+    practiceGoal: 'Play one full loop of Raabta or Pehla Nasha from the Songs tab.',
     chords: ['C', 'G7', 'F', 'Am'],
     suggestedTab: 'songs',
   },

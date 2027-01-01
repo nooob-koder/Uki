@@ -9,7 +9,7 @@ export interface ChordDefinition {
   frets: [number, number, number, number];
   /** Suggested finger numbers in G-C-E-A order (0 = open, 1 = index, 2 = middle, 3 = ring, 4 = pinky) */
   fingers: [number, number, number, number];
-  difficulty: 'First day' | 'Beginner' | 'Essential';
+  difficulty: '1st Day' | 'Beginner' | 'Essential';
   notes: [string, string, string, string];
   tip: string;
   /** Optional starting fret if shifted up the neck (default 1) */
@@ -28,7 +28,7 @@ export const CHORDS: ChordDefinition[] = [
     category: 'major',
     frets: [0, 0, 0, 3],
     fingers: [0, 0, 0, 3],
-    difficulty: 'First day',
+    difficulty: '1st Day',
     notes: ['G4', 'C4', 'E4', 'C5'],
     tip: 'Your home base. Use your ring finger so your other fingers hover ready for F and G7.',
   },
@@ -39,7 +39,7 @@ export const CHORDS: ChordDefinition[] = [
     category: 'minor',
     frets: [2, 0, 0, 0],
     fingers: [2, 0, 0, 0],
-    difficulty: 'First day',
+    difficulty: '1st Day',
     notes: ['A4', 'C4', 'E4', 'A4'],
     tip: 'One finger on the top G string. Arch your middle finger so the open C string rings clearly.',
   },
@@ -50,7 +50,7 @@ export const CHORDS: ChordDefinition[] = [
     category: 'major',
     frets: [2, 0, 1, 0],
     fingers: [2, 0, 1, 0],
-    difficulty: 'First day',
+    difficulty: '1st Day',
     notes: ['A4', 'C4', 'F4', 'A4'],
     tip: 'Keep your middle finger anchored from Am, then drop your index finger on the E string.',
   },

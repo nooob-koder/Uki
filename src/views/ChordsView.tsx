@@ -84,12 +84,12 @@ export function ChordsView({ initialChordId = null }: ChordsViewProps) {
           {/* Details & strum actions */}
           <div className="flex flex-col justify-between space-y-5">
             <div>
-              <div className="flex items-start justify-between gap-4">
-                <div>
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
                   <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-spruce">
-                    {selectedChord.difficulty} · G-C-E-A
+                    {selectedChord.difficulty}
                   </span>
-                  <div className="mt-1 flex items-baseline gap-3">
+                  <div className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
                     <h2 className="font-display text-4xl font-semibold tracking-tight text-ivory sm:text-5xl">
                       {selectedChord.name}
                     </h2>
@@ -98,7 +98,7 @@ export function ChordsView({ initialChordId = null }: ChordsViewProps) {
                     </span>
                   </div>
                 </div>
-                <span className="rounded-full border border-hairline bg-obsidian px-2.5 py-1 font-mono text-xs text-stoneMuted">
+                <span className="shrink-0 whitespace-nowrap rounded-full border border-hairline bg-obsidian px-3 py-1 font-mono text-xs tabular-nums text-stoneMuted">
                   {selectedChord.frets.join(' · ')}
                 </span>
               </div>
@@ -162,10 +162,10 @@ export function ChordsView({ initialChordId = null }: ChordsViewProps) {
         </div>
       </section>
 
-      {/* Filter bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      {/* Filter bar — single horizontal row, scrollable on narrow viewports */}
+      <div className="flex flex-nowrap items-center justify-between gap-2 overflow-x-auto pb-1">
         <div
-          className="inline-flex rounded-full border border-hairline bg-charcoal p-1"
+          className="inline-flex shrink-0 flex-nowrap rounded-full border border-hairline bg-charcoal p-1"
           role="tablist"
           aria-label="Filter chords by type"
         >
@@ -178,7 +178,7 @@ export function ChordsView({ initialChordId = null }: ChordsViewProps) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setCategory(item.id)}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium transition-colors sm:px-3.5 ${
                   active
                     ? 'bg-hairline text-ivory'
                     : 'text-stoneMuted hover:text-ivory'
@@ -194,13 +194,13 @@ export function ChordsView({ initialChordId = null }: ChordsViewProps) {
           type="button"
           onClick={() => setShowFingers((prev) => !prev)}
           aria-pressed={showFingers}
-          className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
+          className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors sm:px-3.5 ${
             showFingers
               ? 'border-spruce/40 bg-spruce/10 text-amberGlow'
               : 'border-hairline bg-charcoal text-stoneMuted hover:text-ivory'
           }`}
         >
-          <Hand className="h-3.5 w-3.5" strokeWidth={1.8} />
+          <Hand className="h-3.5 w-3.5 shrink-0" strokeWidth={1.8} />
           Fingers
         </button>
       </div>

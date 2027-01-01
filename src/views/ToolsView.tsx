@@ -58,7 +58,7 @@ const STRUM_PATTERNS: StrumPattern[] = [
   {
     id: 'waltz',
     name: 'Campfire Waltz',
-    description: 'Warm swaying triple meter for Amazing Grace and Clementine.',
+    description: 'Warm swaying triple meter for Lag Ja Gale and classic ballads.',
     timeSignature: '3/4',
     steps: ['D', '-', 'D', 'U', 'D', 'U'],
     labels: ['1', '&', '2', '&', '3', '&'],

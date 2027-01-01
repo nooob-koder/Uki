@@ -5,6 +5,7 @@ export interface SongLineSegment {
 
 export interface SongSection {
   label: string;
+  sargam?: string;
   lines: SongLineSegment[][];
 }
 
@@ -12,6 +13,7 @@ export interface Song {
   id: string;
   title: string;
   artist: string;
+  era: 'Classic' | '90s' | 'Indie / Modern';
   timeSignature: '4/4' | '3/4';
   bpm: number;
   key: string;
@@ -22,209 +24,264 @@ export interface Song {
 
 export const SONGS: Song[] = [
   {
-    id: 'amazing-grace',
-    title: 'Amazing Grace',
-    artist: 'Traditional · Public Domain',
+    id: 'lag-ja-gale',
+    title: 'Lag Ja Gale',
+    artist: 'Lata Mangeshkar · Madan Mohan',
+    era: 'Classic',
     timeSignature: '3/4',
-    bpm: 78,
+    bpm: 72,
     key: 'C',
     difficulty: 'Beginner',
     strumHint: 'D – D U – D U',
     sections: [
       {
-        label: 'Verse 1',
+        label: 'Mukhda',
+        sargam: 'Sa · Ga · Ma · Pa · Dha · Pa · Ma · Ga',
         lines: [
           [
-            { lyric: 'A-' },
-            { chord: 'C', lyric: 'mazing grace, how ' },
-            { chord: 'F', lyric: 'sweet the ' },
-            { chord: 'C', lyric: 'sound' },
+            { chord: 'C', lyric: 'Lag ja gale ke ' },
+            { chord: 'Am', lyric: 'phir yeh haseen ' },
+            { chord: 'Dm', lyric: 'raat ho na ' },
+            { chord: 'G', lyric: 'ho' },
           ],
           [
-            { lyric: 'That saved a wretch like ' },
-            { chord: 'G7', lyric: 'me' },
+            { chord: 'C', lyric: 'Shayad phir is ' },
+            { chord: 'Am', lyric: 'janam mein mula-' },
+            { chord: 'F', lyric: 'qaat ho na ' },
+            { chord: 'G7', lyric: 'ho' },
           ],
           [
-            { lyric: 'I ' },
-            { chord: 'C', lyric: 'once was lost, but ' },
-            { chord: 'F', lyric: 'now am ' },
-            { chord: 'C', lyric: 'found' },
+            { chord: 'C', lyric: 'Hum ko mili hai ' },
+            { chord: 'F', lyric: 'aaj yeh ghadi-' },
+            { chord: 'G', lyric: 'yaan naseeb ' },
+            { chord: 'C', lyric: 'se' },
           ],
           [
-            { lyric: 'Was blind, but ' },
-            { chord: 'G7', lyric: 'now I ' },
-            { chord: 'C', lyric: 'see' },
+            { chord: 'C', lyric: 'Jee bhar ke dekh ' },
+            { chord: 'Am', lyric: 'lijiye hum-' },
+            { chord: 'F', lyric: 'ko qareeb ' },
+            { chord: 'G', lyric: 'se' },
           ],
         ],
       },
       {
-        label: 'Verse 2',
+        label: 'Antara',
         lines: [
           [
-            { lyric: "'Twas " },
-            { chord: 'C', lyric: 'grace that taught my ' },
-            { chord: 'F', lyric: 'heart to ' },
-            { chord: 'C', lyric: 'fear' },
+            { chord: 'C', lyric: 'Phir aap ke na-' },
+            { chord: 'Am', lyric: 'seeb mein yeh ' },
+            { chord: 'Dm', lyric: 'baat ho na ' },
+            { chord: 'G', lyric: 'ho' },
           ],
           [
-            { lyric: 'And grace my fears re-' },
-            { chord: 'G7', lyric: 'lieved' },
-          ],
-          [
-            { lyric: 'How ' },
-            { chord: 'C', lyric: 'precious did that ' },
-            { chord: 'F', lyric: 'grace ap-' },
-            { chord: 'C', lyric: 'pear' },
-          ],
-          [
-            { lyric: 'The hour I ' },
-            { chord: 'G7', lyric: 'first be-' },
-            { chord: 'C', lyric: 'lieved' },
+            { chord: 'C', lyric: 'Shayad phir is ' },
+            { chord: 'Am', lyric: 'janam mein mula-' },
+            { chord: 'F', lyric: 'qaat ho na ' },
+            { chord: 'C', lyric: 'ho' },
           ],
         ],
       },
     ],
   },
   {
-    id: 'when-the-saints',
-    title: 'When the Saints Go Marching In',
-    artist: 'Traditional · Public Domain',
+    id: 'pehla-nasha',
+    title: 'Pehla Nasha',
+    artist: 'Udit Narayan & Sadhana Sargam',
+    era: '90s',
     timeSignature: '4/4',
-    bpm: 112,
+    bpm: 82,
     key: 'C',
     difficulty: 'Beginner',
     strumHint: 'D – D U – U D U',
     sections: [
       {
-        label: 'Chorus',
+        label: 'Mukhda',
+        sargam: 'Sa · Re · Ga · Pa · Ma · Ga · Re · Sa',
         lines: [
           [
-            { lyric: 'Oh, when the ' },
-            { chord: 'C', lyric: 'saints go marching in' },
+            { chord: 'C', lyric: 'Pehla nasha, pehla khumar' },
           ],
           [
-            { lyric: 'Oh, when the saints go marching ' },
-            { chord: 'G7', lyric: 'in' },
+            { chord: 'Am', lyric: 'Naya pyaar hai, naya intezar' },
           ],
           [
-            { lyric: 'Oh Lord, I ' },
-            { chord: 'C', lyric: 'want to be in that ' },
-            { chord: 'F', lyric: 'number' },
+            { chord: 'F', lyric: 'Kar loon main kya apna haal' },
           ],
           [
-            { lyric: 'When the ' },
-            { chord: 'C', lyric: 'saints go ' },
-            { chord: 'G7', lyric: 'marching ' },
-            { chord: 'C', lyric: 'in' },
+            { chord: 'G', lyric: 'Aye dil-e-bekarar' },
+          ],
+          [
+            { chord: 'C', lyric: 'Mere dil-e-be-' },
+            { chord: 'G', lyric: 'karar, tu hi ba-' },
+            { chord: 'C', lyric: 'ta' },
           ],
         ],
       },
       {
-        label: 'Verse',
+        label: 'Antara',
         lines: [
           [
-            { lyric: 'And when the ' },
-            { chord: 'C', lyric: 'sun begins to shine' },
+            { chord: 'C', lyric: 'Udta hi phiroon in ' },
+            { chord: 'Am', lyric: 'hawaon mein kahin' },
           ],
           [
-            { lyric: 'And when the sun begins to ' },
-            { chord: 'G7', lyric: 'shine' },
+            { chord: 'F', lyric: 'Ya main jhool jaoon in ' },
+            { chord: 'G', lyric: 'ghataon mein kahin' },
           ],
           [
-            { lyric: 'Oh Lord, I ' },
-            { chord: 'C', lyric: 'want to be in that ' },
-            { chord: 'F', lyric: 'number' },
+            { chord: 'Em', lyric: 'Ek kar doon aasman aur ' },
+            { chord: 'Am', lyric: 'zameen' },
           ],
           [
-            { lyric: 'When the ' },
-            { chord: 'C', lyric: 'sun be-' },
-            { chord: 'G7', lyric: 'gins to ' },
-            { chord: 'C', lyric: 'shine' },
+            { chord: 'Dm', lyric: 'Kaho yaaron kya karoon, kya na-' },
+            { chord: 'G', lyric: 'hin' },
           ],
         ],
       },
     ],
   },
   {
-    id: 'twinkle-twinkle',
-    title: 'Twinkle, Twinkle, Little Star',
-    artist: 'Traditional · Public Domain',
+    id: 'kahin-door',
+    title: 'Kahin Door Jab Din Dhal Jaye',
+    artist: 'Mukesh · Salil Chowdhury',
+    era: 'Classic',
+    timeSignature: '4/4',
+    bpm: 78,
+    key: 'C',
+    difficulty: 'Easy',
+    strumHint: 'D – D U – U D U',
+    sections: [
+      {
+        label: 'Mukhda',
+        sargam: 'Pa · Dha · Sa · Re · Ga · Re · Sa',
+        lines: [
+          [
+            { chord: 'C', lyric: 'Kahin door jab din dhal ' },
+            { chord: 'Am', lyric: 'jaye' },
+          ],
+          [
+            { chord: 'F', lyric: 'Saanjh ki dulhan badan chu-' },
+            { chord: 'G', lyric: 'raye chupke ' },
+            { chord: 'C', lyric: 'se' },
+          ],
+          [
+            { chord: 'C', lyric: 'Aaye mere khayalon mein ' },
+            { chord: 'Am', lyric: 'koi' },
+          ],
+          [
+            { chord: 'Dm', lyric: 'Kabhi yuhi dil mein sama ' },
+            { chord: 'G', lyric: 'jaye chupke ' },
+            { chord: 'C', lyric: 'se' },
+          ],
+        ],
+      },
+      {
+        label: 'Antara',
+        lines: [
+          [
+            { chord: 'C', lyric: 'Kabhi yuhi jab ' },
+            { chord: 'Em', lyric: 'hui bo-' },
+            { chord: 'F', lyric: 'jhal saansein' },
+          ],
+          [
+            { chord: 'G', lyric: 'Bhar aayi baithe baithe ' },
+            { chord: 'C', lyric: 'jab yuhi aankhein' },
+          ],
+          [
+            { chord: 'Am', lyric: 'Tabhi machal ke pyaar se ' },
+            { chord: 'Dm', lyric: 'chal ke' },
+          ],
+          [
+            { chord: 'F', lyric: 'Chhuye koi mujhe par nazar na ' },
+            { chord: 'G', lyric: 'aaye' },
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'tum-hi-ho',
+    title: 'Tum Hi Ho',
+    artist: 'Arijit Singh · Mithoon',
+    era: 'Indie / Modern',
+    timeSignature: '4/4',
+    bpm: 80,
+    key: 'Am',
+    difficulty: 'Easy',
+    strumHint: 'D – D U – U D U',
+    sections: [
+      {
+        label: 'Mukhda',
+        sargam: 'Ma · Pa · Dha · Ma · Pa · Ga · Re',
+        lines: [
+          [
+            { chord: 'Am', lyric: 'Hum tere bin ab ' },
+            { chord: 'F', lyric: 'reh nahi sakte' },
+          ],
+          [
+            { chord: 'Dm', lyric: 'Tere bina kya wa-' },
+            { chord: 'G', lyric: 'jood mera' },
+          ],
+          [
+            { chord: 'Am', lyric: 'Tujhse juda gar ' },
+            { chord: 'F', lyric: 'ho jayenge' },
+          ],
+          [
+            { chord: 'Dm', lyric: 'Toh khud se hi ho ' },
+            { chord: 'G', lyric: 'jayenge juda' },
+          ],
+        ],
+      },
+      {
+        label: 'Chorus',
+        lines: [
+          [
+            { chord: 'Am', lyric: 'Kyunki tum hi ' },
+            { chord: 'F', lyric: 'ho, ab tum hi ' },
+            { chord: 'G', lyric: 'ho' },
+          ],
+          [
+            { chord: 'Em', lyric: 'Zindagi ab ' },
+            { chord: 'Am', lyric: 'tum hi ho' },
+          ],
+          [
+            { chord: 'Dm', lyric: 'Chain bhi, mera ' },
+            { chord: 'F', lyric: 'dard bhi' },
+          ],
+          [
+            { chord: 'G', lyric: 'Meri aashiqui ab ' },
+            { chord: 'Am', lyric: 'tum hi ho' },
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'raabta',
+    title: 'Raabta',
+    artist: 'Arijit Singh · Pritam',
+    era: 'Indie / Modern',
     timeSignature: '4/4',
     bpm: 92,
     key: 'C',
     difficulty: 'Beginner',
-    strumHint: 'D – D – D – D',
+    strumHint: 'D – D U – U D U',
     sections: [
       {
-        label: 'Verse',
+        label: 'Mukhda',
+        sargam: 'Ga · Ma · Pa · Sa · Re · Ga · Ma',
         lines: [
           [
-            { chord: 'C', lyric: 'Twinkle, twinkle, ' },
-            { chord: 'F', lyric: 'little ' },
-            { chord: 'C', lyric: 'star' },
+            { chord: 'C', lyric: 'Kehte hain khuda ne is jahaan mein sabhi ke liye' },
           ],
           [
-            { chord: 'F', lyric: 'How I ' },
-            { chord: 'C', lyric: 'wonder ' },
-            { chord: 'G', lyric: 'what you ' },
-            { chord: 'C', lyric: 'are' },
+            { chord: 'Am', lyric: 'Kisi na kisi ko hai banaya har kisi ke liye' },
           ],
           [
-            { chord: 'C', lyric: 'Up a-' },
-            { chord: 'F', lyric: 'bove the ' },
-            { chord: 'C', lyric: 'world so ' },
-            { chord: 'G', lyric: 'high' },
+            { chord: 'F', lyric: 'Tera milna hai uss rab ka ishaara maano' },
           ],
           [
-            { chord: 'C', lyric: 'Like a ' },
-            { chord: 'F', lyric: 'diamond ' },
-            { chord: 'C', lyric: 'in the ' },
-            { chord: 'G', lyric: 'sky' },
-          ],
-          [
-            { chord: 'C', lyric: 'Twinkle, twinkle, ' },
-            { chord: 'F', lyric: 'little ' },
-            { chord: 'C', lyric: 'star' },
-          ],
-          [
-            { chord: 'F', lyric: 'How I ' },
-            { chord: 'C', lyric: 'wonder ' },
-            { chord: 'G', lyric: 'what you ' },
-            { chord: 'C', lyric: 'are' },
-          ],
-        ],
-      },
-    ],
-  },
-  {
-    id: 'clementine',
-    title: 'Oh My Darling, Clementine',
-    artist: 'Traditional · Public Domain',
-    timeSignature: '3/4',
-    bpm: 100,
-    key: 'C',
-    difficulty: 'Easy',
-    strumHint: 'D – D U – D U',
-    sections: [
-      {
-        label: 'Verse',
-        lines: [
-          [
-            { lyric: 'In a ' },
-            { chord: 'C', lyric: 'cavern, in a canyon' },
-          ],
-          [
-            { lyric: 'Excavating for a ' },
-            { chord: 'G7', lyric: 'mine' },
-          ],
-          [
-            { lyric: 'Dwelt a miner, forty-' },
-            { chord: 'C', lyric: 'niner' },
-          ],
-          [
-            { lyric: 'And his ' },
-            { chord: 'G7', lyric: 'daughter Clemen-' },
-            { chord: 'C', lyric: 'tine' },
+            { chord: 'G', lyric: 'Mujhko banaya tere jaise hi kisi ke liye' },
           ],
         ],
       },
@@ -232,21 +289,76 @@ export const SONGS: Song[] = [
         label: 'Chorus',
         lines: [
           [
-            { lyric: 'Oh my ' },
-            { chord: 'C', lyric: 'darling, oh my darling' },
+            { chord: 'C', lyric: 'Kuch toh hai tujhse ' },
+            { chord: 'Em', lyric: 'raabta' },
           ],
           [
-            { lyric: 'Oh my darling, Clemen-' },
-            { chord: 'G7', lyric: 'tine' },
+            { chord: 'F', lyric: 'Kuch toh hai tujhse ' },
+            { chord: 'G', lyric: 'raabta' },
           ],
           [
-            { lyric: 'Thou art lost and gone for-' },
-            { chord: 'C', lyric: 'ever' },
+            { chord: 'Am', lyric: 'Kaise hum jaane humein ' },
+            { chord: 'F', lyric: 'kya pata' },
           ],
           [
-            { lyric: 'Dreadful ' },
-            { chord: 'G7', lyric: 'sorry, Clemen-' },
-            { chord: 'C', lyric: 'tine' },
+            { chord: 'G', lyric: 'Kuch toh hai tujhse ' },
+            { chord: 'C', lyric: 'raabta' },
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'tujh-mein-rab',
+    title: 'Tujh Mein Rab Dikhta Hai',
+    artist: 'Roop Kumar Rathod · Salim-Sulaiman',
+    era: 'Indie / Modern',
+    timeSignature: '4/4',
+    bpm: 86,
+    key: 'C',
+    difficulty: 'Beginner',
+    strumHint: 'D – D U – U D U',
+    sections: [
+      {
+        label: 'Mukhda',
+        sargam: 'Sa · Re · Ga · Ga · Ma · Ga · Re',
+        lines: [
+          [
+            { chord: 'C', lyric: 'Tu hi toh jannat meri, ' },
+            { chord: 'G', lyric: 'tu hi mera junoon' },
+          ],
+          [
+            { chord: 'Am', lyric: 'Tu hi toh mannat meri, ' },
+            { chord: 'F', lyric: 'tu hi rooh ka sukoon' },
+          ],
+          [
+            { chord: 'C', lyric: 'Tu hi ankhiyon ki thandak, ' },
+            { chord: 'G', lyric: 'tu hi dil ki dastak' },
+          ],
+          [
+            { chord: 'Am', lyric: 'Aur kuch na jaanoon ' },
+            { chord: 'F', lyric: 'bas itna hi jaanoon' },
+          ],
+        ],
+      },
+      {
+        label: 'Chorus',
+        lines: [
+          [
+            { chord: 'C', lyric: 'Tujh mein rab dikhta ' },
+            { chord: 'G', lyric: 'hai' },
+          ],
+          [
+            { chord: 'Am', lyric: 'Yaara main kya ' },
+            { chord: 'F', lyric: 'karoon' },
+          ],
+          [
+            { chord: 'C', lyric: 'Sajde sar jhukta ' },
+            { chord: 'G', lyric: 'hai' },
+          ],
+          [
+            { chord: 'Am', lyric: 'Yaara main kya ' },
+            { chord: 'F', lyric: 'karoon' },
           ],
         ],
       },

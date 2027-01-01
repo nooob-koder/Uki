@@ -418,9 +418,16 @@ export function SongsView() {
       <article className="space-y-8 rounded-3xl border border-hairline bg-charcoal p-6 sm:p-8">
         {song.sections.map((section) => (
           <div key={section.label} className="space-y-4">
-            <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-spruce">
-              {section.label}
-            </h3>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-spruce">
+                {section.label}
+              </h3>
+              {section.sargam && (
+                <span className="font-mono text-[10px] tracking-wide text-stoneDim">
+                  Sargam: {section.sargam}
+                </span>
+              )}
+            </div>
 
             <div className="space-y-5">
               {section.lines.map((line, lineIdx) => (

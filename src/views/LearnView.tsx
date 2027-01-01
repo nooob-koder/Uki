@@ -208,10 +208,10 @@ export function LearnView({ onOpenChord, onNavigateTab }: LearnViewProps) {
 
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-spruce">
-                        Day {lesson.day}
+                      <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-spruce whitespace-nowrap">
+                        {lesson.dayLabel}
                       </span>
-                      <span className="inline-flex items-center gap-1 font-mono text-[10px] text-stoneDim">
+                      <span className="inline-flex items-center gap-1 font-mono text-[10px] text-stoneDim whitespace-nowrap">
                         <Clock className="h-3 w-3" />
                         {lesson.duration}
                       </span>

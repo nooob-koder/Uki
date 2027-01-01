@@ -1,0 +1,81 @@
+import { useState } from 'react';
+import { BottomNav, TabId } from './components/BottomNav';
+import { ChordsView } from './views/ChordsView';
+import { renderPlaceholder } from './views/PlaceholderViews';
+
+const TAB_TITLES: Record<TabId, { heading: string; subtitle: string }> = {
+  learn: {
+    heading: 'Learn',
+    subtitle: 'Foundations',
+  },
+  chords: {
+    heading: 'Chords',
+    subtitle: 'Standard G-C-E-A',
+  },
+  tuner: {
+    heading: 'Tuner',
+    subtitle: 'Open Strings',
+  },
+  tools: {
+    heading: 'Tools',
+    subtitle: 'Rhythm & Drills',
+  },
+  songs: {
+    heading: 'Songs',
+    subtitle: 'Chord Sheets',
+  },
+};
+
+export function App() {
+  const [activeTab, setActiveTab] = useState<TabId>('chords');
+  const currentMeta = TAB_TITLES[activeTab];
+
+  return (
+    <div className="min-h-screen bg-obsidian text-ivory">
+      {/* Subtle top warm spruce vignette */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 h-64 bg-[radial-gradient(ellipse_at_top,rgba(217,119,6,0.08),transparent_65%)]"
+      />
+
+      {/* Minimal top header */}
+      <header className="relative z-10 mx-auto flex w-full max-w-4xl items-center justify-between px-5 pb-3 pt-[max(1.25rem,env(safe-area-inset-top))] sm:px-6 sm:pt-7">
+        <div className="flex items-center gap-3">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-hairline bg-charcoal">
+            <img
+              src="/icons/uki-icon.svg"
+              alt="Uki mark"
+              className="h-6 w-6 rounded-md"
+            />
+          </div>
+          <div className="leading-none">
+            <h1 className="font-display text-xl font-semibold tracking-tight text-ivory">
+              Uki
+            </h1>
+            <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-stoneDim">
+              {currentMeta.heading} · {currentMeta.subtitle}
+            </p>
+          </div>
+        </div>
+
+        <span className="rounded-full border border-hairline bg-charcoal px-3 py-1 font-mono text-[11px] text-stoneMuted">
+          G · C · E · A
+        </span>
+      </header>
+
+      {/* Main content */}
+      <main className="relative z-10 mx-auto w-full max-w-4xl px-5 pb-32 pt-3 sm:px-6">
+        {activeTab === 'chords' ? (
+          <ChordsView />
+        ) : (
+          renderPlaceholder(activeTab, () => setActiveTab('chords'))
+        )}
+      </main>
+
+      {/* Floating bottom navigation dock */}
+      <BottomNav activeTab={activeTab} onSelect={setActiveTab} />
+    </div>
+  );
+}
+
+export default App;

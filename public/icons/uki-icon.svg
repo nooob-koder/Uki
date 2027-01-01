@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#0C0A09" />
+  <rect x="8" y="8" width="496" height="496" rx="104" stroke="#292524" stroke-width="8" />
+  <!-- Minimalist acoustic soundhole & strings -->
+  <circle cx="256" cy="272" r="108" stroke="#D97706" stroke-width="14" />
+  <circle cx="256" cy="272" r="82" fill="#000000" stroke="#292524" stroke-width="4" />
+  <line x1="220" y1="88" x2="220" y2="424" stroke="#FAFAF9" stroke-width="5" stroke-opacity="0.7" />
+  <line x1="244" y1="88" x2="244" y2="424" stroke="#FAFAF9" stroke-width="6" stroke-opacity="0.85" />
+  <line x1="268" y1="88" x2="268" y2="424" stroke="#FAFAF9" stroke-width="5" stroke-opacity="0.8" />
+  <line x1="292" y1="88" x2="292" y2="424" stroke="#F59E0B" stroke-width="4" stroke-opacity="0.95" />
+  <rect x="196" y="388" width="120" height="16" rx="8" fill="#D97706" />
+</svg>

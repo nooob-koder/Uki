@@ -1,0 +1,384 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  Minus,
+  Pause,
+  Play,
+  Plus,
+  RotateCcw,
+  Type,
+  Volume2,
+  X,
+} from 'lucide-react';
+import {
+  getUniqueChords,
+  Song,
+  SONGS,
+  transposeChord,
+} from '../data/songs';
+import { CHORDS, ChordDefinition } from '../data/chords';
+import { strumChord } from '../audio/ukuleleSynth';
+import { ChordDiagram } from '../components/ChordDiagram';
+
+type FontScale = 'sm' | 'md' | 'lg';
+
+const FONT_SCALE_CLASSES: Record<
+  FontScale,
+  { chord: string; lyric: string; label: string }
+> = {
+  sm: {
+    chord: 'text-xs',
+    lyric: 'text-sm leading-relaxed',
+    label: 'S',
+  },
+  md: {
+    chord: 'text-sm',
+    lyric: 'text-base leading-relaxed',
+    label: 'M',
+  },
+  lg: {
+    chord: 'text-base',
+    lyric: 'text-lg leading-relaxed',
+    label: 'L',
+  },
+};
+
+export function SongsView() {
+  const [selectedSongId, setSelectedSongId] = useState<string>(SONGS[0].id);
+  const [transpose, setTranspose] = useState<number>(0);
+  const [fontScale, setFontScale] = useState<FontScale>('md');
+  const [isScrolling, setIsScrolling] = useState<boolean>(false);
+  const [scrollSpeed, setScrollSpeed] = useState<number>(1.0);
+  const [previewChordName, setPreviewChordName] = useState<string | null>(null);
+
+  const speedRef = useRef(scrollSpeed);
+  speedRef.current = scrollSpeed;
+
+  const song: Song =
+    SONGS.find((s) => s.id === selectedSongId) ?? SONGS[0];
+
+  const uniqueChords = useMemo(
+    () => getUniqueChords(song, transpose),
+    [song, transpose]
+  );
+
+  const previewChordDef: ChordDefinition | null = previewChordName
+    ? CHORDS.find((c) => c.name === previewChordName) ?? null
+    : null;
+
+  // Smooth auto-scroll via requestAnimationFrame
+  useEffect(() => {
+    if (!isScrolling) return;
+
+    let rafId: number;
+    let lastTime = performance.now();
+    let remainder = 0;
+
+    const step = (now: number) => {
+      const dtSec = Math.min(0.1, (now - lastTime) / 1000);
+      lastTime = now;
+
+      // 36 px/sec at 1.0x speed
+      const delta = 36 * speedRef.current * dtSec + remainder;
+      const wholePx = Math.floor(delta);
+      remainder = delta - wholePx;
+
+      if (wholePx > 0) {
+        window.scrollBy({ top: wholePx, behavior: 'auto' });
+      }
+
+      const nearBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 4;
+      if (nearBottom) {
+        setIsScrolling(false);
+        return;
+      }
+
+      rafId = requestAnimationFrame(step);
+    };
+
+    rafId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafId);
+  }, [isScrolling]);
+
+  const handleSelectSong = (nextId: string) => {
+    setSelectedSongId(nextId);
+    setTranspose(0);
+    setIsScrolling(false);
+    setPreviewChordName(null);
+  };
+
+  const handleChordPreview = (chordName: string) => {
+    setPreviewChordName(chordName);
+    const def = CHORDS.find((c) => c.name === chordName);
+    if (def) {
+      strumChord(def.frets, 'down');
+    }
+  };
+
+  const scale = FONT_SCALE_CLASSES[fontScale];
+
+  return (
+    <div className="space-y-6">
+      {/* Song Selector Strip */}
+      <section className="flex gap-2.5 overflow-x-auto pb-1">
+        {SONGS.map((item) => {
+          const active = item.id === song.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => handleSelectSong(item.id)}
+              className={`shrink-0 rounded-2xl border px-4 py-3 text-left transition-colors ${
+                active
+                  ? 'border-spruce/70 bg-espresso text-ivory'
+                  : 'border-hairline bg-charcoal text-stoneMuted hover:border-stoneDim hover:text-ivory'
+              }`}
+            >
+              <div className="font-display text-base font-semibold whitespace-nowrap">
+                {item.title}
+              </div>
+              <div className="mt-0.5 font-mono text-[10px] text-stoneDim">
+                {item.timeSignature} · {item.bpm} BPM · Key of {item.key}
+              </div>
+            </button>
+          );
+        })}
+      </section>
+
+      {/* Song Controls Bar */}
+      <section className="rounded-3xl border border-hairline bg-charcoal p-5 sm:p-6">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-spruce">
+              {song.difficulty} · {song.timeSignature} · {song.bpm} BPM
+            </span>
+            <h2 className="mt-1 font-display text-3xl font-semibold tracking-tight text-ivory">
+              {song.title}
+            </h2>
+            <p className="mt-1 text-xs text-stoneMuted">
+              {song.artist} · Strum: <span className="font-mono text-ivory">{song.strumHint}</span>
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setIsScrolling((prev) => !prev)}
+            className="inline-flex items-center gap-2 rounded-full bg-spruce px-5 py-2.5 text-sm font-medium text-obsidian transition-colors hover:bg-amberGlow active:scale-[0.98]"
+          >
+            {isScrolling ? (
+              <>
+                <Pause className="h-4 w-4" strokeWidth={2.2} />
+                Pause Scroll
+              </>
+            ) : (
+              <>
+                <Play className="h-4 w-4" strokeWidth={2.2} />
+                Auto-Scroll
+              </>
+            )}
+          </button>
+        </div>
+
+        {/* Transpose, Speed & Font Size Row */}
+        <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-hairline pt-4">
+          {/* Transpose */}
+          <div className="flex items-center gap-1.5 rounded-full border border-hairline bg-obsidian px-2 py-1">
+            <span className="pl-2 font-mono text-[11px] text-stoneDim">
+              Key
+            </span>
+            <button
+              type="button"
+              onClick={() => setTranspose((t) => Math.max(-6, t - 1))}
+              aria-label="Transpose down one semitone"
+              className="flex h-7 w-7 items-center justify-center rounded-full text-stoneMuted hover:bg-hairline hover:text-ivory"
+            >
+              <Minus className="h-3.5 w-3.5" />
+            </button>
+            <span className="min-w-[34px] text-center font-mono text-xs font-medium text-amberGlow">
+              {transpose > 0 ? `+${transpose}` : transpose}
+            </span>
+            <button
+              type="button"
+              onClick={() => setTranspose((t) => Math.min(6, t + 1))}
+              aria-label="Transpose up one semitone"
+              className="flex h-7 w-7 items-center justify-center rounded-full text-stoneMuted hover:bg-hairline hover:text-ivory"
+            >
+              <Plus className="h-3.5 w-3.5" />
+            </button>
+            {transpose !== 0 && (
+              <button
+                type="button"
+                onClick={() => setTranspose(0)}
+                aria-label="Reset transpose"
+                className="flex h-7 w-7 items-center justify-center rounded-full text-stoneDim hover:text-ivory"
+              >
+                <RotateCcw className="h-3 w-3" />
+              </button>
+            )}
+          </div>
+
+          {/* Font Size */}
+          <div className="inline-flex items-center rounded-full border border-hairline bg-obsidian p-1">
+            <Type className="ml-2 mr-1 h-3.5 w-3.5 text-stoneDim" />
+            {(['sm', 'md', 'lg'] as FontScale[]).map((size) => (
+              <button
+                key={size}
+                type="button"
+                onClick={() => setFontScale(size)}
+                className={`rounded-full px-2.5 py-1 font-mono text-[11px] font-medium transition-colors ${
+                  fontScale === size
+                    ? 'bg-hairline text-ivory'
+                    : 'text-stoneDim hover:text-stoneMuted'
+                }`}
+              >
+                {FONT_SCALE_CLASSES[size].label}
+              </button>
+            ))}
+          </div>
+
+          {/* Scroll Speed */}
+          <div className="flex items-center gap-2 rounded-full border border-hairline bg-obsidian px-3 py-1.5">
+            <span className="font-mono text-[11px] text-stoneDim">Speed</span>
+            <input
+              type="range"
+              min={0.5}
+              max={2.5}
+              step={0.25}
+              value={scrollSpeed}
+              onChange={(e) => setScrollSpeed(Number(e.target.value))}
+              aria-label="Auto-scroll speed"
+              className="h-1 w-20 cursor-pointer appearance-none rounded-full bg-hairline accent-spruce"
+            />
+            <span className="min-w-[32px] font-mono text-[11px] text-ivory">
+              {scrollSpeed.toFixed(2).replace(/\.00$/, '')}×
+            </span>
+          </div>
+        </div>
+
+        {/* Unique Chords Used (Tap to Preview) */}
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <span className="font-mono text-[11px] text-stoneDim mr-1">
+            Chords in song:
+          </span>
+          {uniqueChords.map((chordName) => {
+            const hasDiagram = CHORDS.some((c) => c.name === chordName);
+            const active = previewChordName === chordName;
+            return (
+              <button
+                key={chordName}
+                type="button"
+                onClick={() => handleChordPreview(chordName)}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-xs font-medium transition-colors ${
+                  active
+                    ? 'border-amberGlow bg-spruce/20 text-amberGlow'
+                    : 'border-hairline bg-obsidian text-ivory hover:border-spruce/60 hover:text-amberGlow'
+                }`}
+              >
+                <span>{chordName}</span>
+                {hasDiagram && (
+                  <Volume2 className="h-3 w-3 opacity-70" />
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Inline Chord Diagram Preview */}
+        {previewChordName && (
+          <div className="mt-4 flex items-center justify-between gap-4 rounded-2xl border border-hairline bg-obsidian/90 p-3.5">
+            {previewChordDef ? (
+              <div className="flex items-center gap-4">
+                <div className="w-24 shrink-0">
+                  <ChordDiagram chord={previewChordDef} size="compact" showFingers />
+                </div>
+                <div>
+                  <div className="font-display text-2xl font-semibold text-ivory">
+                    {previewChordDef.name}
+                    <span className="ml-2 font-sans text-xs font-normal text-stoneMuted">
+                      {previewChordDef.fullName}
+                    </span>
+                  </div>
+                  <p className="mt-1 font-mono text-xs text-stoneDim">
+                    Frets: {previewChordDef.frets.join(' · ')}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => strumChord(previewChordDef.frets, 'down')}
+                    className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-amberGlow hover:text-ivory"
+                  >
+                    <Volume2 className="h-3.5 w-3.5" />
+                    Strum again
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="text-xs text-stoneMuted">
+                Transposed chord <span className="font-mono text-ivory">{previewChordName}</span> isn&apos;t in the beginner library yet. Reset key to C to preview shapes and audio.
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setPreviewChordName(null)}
+              aria-label="Close chord preview"
+              className="self-start rounded-full p-1.5 text-stoneDim hover:bg-hairline hover:text-ivory"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        )}
+      </section>
+
+      {/* Chord-Above-Lyric Sheet */}
+      <article className="space-y-8 rounded-3xl border border-hairline bg-charcoal p-6 sm:p-8">
+        {song.sections.map((section) => (
+          <div key={section.label} className="space-y-4">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-spruce">
+              {section.label}
+            </h3>
+
+            <div className="space-y-5">
+              {section.lines.map((line, lineIdx) => (
+                <div
+                  key={lineIdx}
+                  className="flex flex-wrap items-end gap-y-2"
+                >
+                  {line.map((segment, segIdx) => {
+                    const transposed = segment.chord
+                      ? transposeChord(segment.chord, transpose)
+                      : null;
+
+                    return (
+                      <span
+                        key={segIdx}
+                        className="inline-flex flex-col items-start whitespace-pre"
+                      >
+                        {transposed ? (
+                          <button
+                            type="button"
+                            onClick={() => handleChordPreview(transposed)}
+                            className={`mb-0.5 rounded px-1 -ml-1 font-mono font-semibold text-amberGlow transition-colors hover:bg-spruce/20 ${scale.chord}`}
+                          >
+                            {transposed}
+                          </button>
+                        ) : (
+                          <span className={`mb-0.5 invisible select-none ${scale.chord}`}>
+                            &nbsp;
+                          </span>
+                        )}
+                        <span className={`font-sans text-ivory/95 ${scale.lyric}`}>
+                          {segment.lyric}
+                        </span>
+                      </span>
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </article>
+    </div>
+  );
+}

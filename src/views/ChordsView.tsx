@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { ArrowDown, ArrowUp, Hand, Volume2 } from 'lucide-react';
 import {
   CHORD_CATEGORIES,
@@ -10,8 +10,18 @@ import {
 import { playString, strumChord, StrumDirection } from '../audio/ukuleleSynth';
 import { ChordDiagram } from '../components/ChordDiagram';
 
-export function ChordsView() {
-  const [selectedId, setSelectedId] = useState<string>('C');
+interface ChordsViewProps {
+  initialChordId?: string | null;
+}
+
+export function ChordsView({ initialChordId = null }: ChordsViewProps) {
+  const [selectedId, setSelectedId] = useState<string>(initialChordId ?? 'C');
+
+  useEffect(() => {
+    if (initialChordId && CHORDS.some((c) => c.id === initialChordId)) {
+      setSelectedId(initialChordId);
+    }
+  }, [initialChordId]);
   const [category, setCategory] = useState<ChordCategory>('all');
   const [showFingers, setShowFingers] = useState<boolean>(true);
   const [pulsingId, setPulsingId] = useState<string | null>(null);

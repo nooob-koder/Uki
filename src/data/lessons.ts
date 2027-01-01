@@ -1,0 +1,99 @@
+export interface LessonStep {
+  day: number;
+  id: string;
+  title: string;
+  duration: string;
+  summary: string;
+  checklist: string[];
+  practiceGoal: string;
+  chords: string[];
+  suggestedTab?: 'chords' | 'tuner' | 'tools' | 'songs';
+}
+
+export const LESSONS: LessonStep[] = [
+  {
+    id: 'day-1-posture',
+    day: 1,
+    title: 'Holding & Posture',
+    duration: '5 min',
+    summary:
+      'Let the ukulele rest naturally against your torso so your fretting hand never has to carry the neck.',
+    checklist: [
+      'Cradle the lower bout inside your strumming forearm against your ribs.',
+      'Angle the headstock gently upward (around 30–40 degrees) for easy wrist comfort.',
+      'Rest the pad of your left thumb behind the neck around fret 2—avoid gripping with your palm.',
+      'Brush the strings lightly with the soft flesh of your thumb where the neck meets the body.',
+    ],
+    practiceGoal: 'Strum all four open strings slowly 10 times with a relaxed right wrist.',
+    chords: [],
+    suggestedTab: 'chords',
+  },
+  {
+    id: 'day-2-tuning',
+    day: 2,
+    title: 'Tuning G-C-E-A',
+    duration: '5 min',
+    summary:
+      'Standard re-entrant tuning puts the high G on top, C in the middle-low, E above it, and A at the bottom.',
+    checklist: [
+      'Open the Tuner tab and tap each string button to hear the target pitch.',
+      'Turn the tuning peg slowly upward from just below pitch until the needle centers in amber.',
+      'Pluck with your thumb softly—hard plucks briefly bend nylon strings sharp.',
+      'Check all four strings twice; nylon settles as tension evens out.',
+    ],
+    practiceGoal: 'Bring every string within ±4 cents of G4 · C4 · E4 · A4.',
+    chords: [],
+    suggestedTab: 'tuner',
+  },
+  {
+    id: 'day-3-first-chords',
+    day: 3,
+    title: 'First Chords: C, Am & F',
+    duration: '10 min',
+    summary:
+      'Three essential shapes unlock dozens of folk and pop songs—and two of them share an anchor finger.',
+    checklist: [
+      'Press C with your ring finger on the 3rd fret of the bottom A string.',
+      'Press Am with your middle finger on the 2nd fret of the top G string.',
+      'Keep that middle finger planted on Am, then add your index finger on fret 1 of the E string to form F.',
+      'Pluck each string one by one to check for buzzes or muted notes.',
+    ],
+    practiceGoal: 'Strum 4 steady beats on C → Am → F → C without stopping.',
+    chords: ['C', 'Am', 'F'],
+    suggestedTab: 'chords',
+  },
+  {
+    id: 'day-4-g-and-transitions',
+    day: 4,
+    title: 'Adding G & Smooth Transitions',
+    duration: '10 min',
+    summary:
+      'G is the classic triangle shape. Moving cleanly between C, G, Am, and F builds real musical fluency.',
+    checklist: [
+      'Place index on C fret 2, middle on A fret 2, and ring on E fret 3 to build G.',
+      'Angle your knuckles slightly toward the headstock so your fingertips drop straight down.',
+      'Look for the quiet moment between beats—lift slightly and land all fingers together.',
+      'Start slowly: clean sound always beats fast switching.',
+    ],
+    practiceGoal: 'Count how many clean C ↔ G switches you can make in 60 seconds.',
+    chords: ['C', 'G', 'Am', 'F'],
+    suggestedTab: 'tools',
+  },
+  {
+    id: 'day-5-strumming-groove',
+    day: 5,
+    title: 'First Strumming Groove',
+    duration: '10 min',
+    summary:
+      'Keep your right hand moving down and up on every beat—the groove comes from choosing which strokes touch the strings.',
+    checklist: [
+      'Open Tools and start the metronome around 76–84 BPM in 4/4 time.',
+      'Practice the relaxed Island Strum: D – D U – U D U.',
+      'Use your index nail lightly on downstrokes and the pad on upstrokes.',
+      'Stay looped on C → G → Am → F until your hand moves automatically.',
+    ],
+    practiceGoal: 'Play one full loop of Amazing Grace or Twinkle Twinkle from the Songs tab.',
+    chords: ['C', 'G7', 'F', 'Am'],
+    suggestedTab: 'songs',
+  },
+];

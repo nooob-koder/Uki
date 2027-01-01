@@ -154,6 +154,90 @@ export function playString(
 
 export type StrumDirection = 'down' | 'up';
 
+export function getSharedAudioContext(): AudioContext {
+  return getAudioContext().ctx;
+}
+
+/**
+ * Plays a warm woodblock-style metronome click scheduled at an exact Web Audio time.
+ */
+export function playMetronomeClick(time: number, accent: boolean): void {
+  const { ctx } = getAudioContext();
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  const filter = ctx.createBiquadFilter();
+
+  filter.type = 'bandpass';
+  filter.frequency.setValueAtTime(accent ? 1480 : 980, time);
+  filter.Q.setValueAtTime(2.6, time);
+
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(accent ? 1320 : 880, time);
+  osc.frequency.exponentialRampToValueAtTime(accent ? 520 : 390, time + 0.032);
+
+  gain.gain.setValueAtTime(0.0001, time);
+  gain.gain.linearRampToValueAtTime(accent ? 0.34 : 0.2, time + 0.002);
+  gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.048);
+
+  osc.connect(filter);
+  filter.connect(gain);
+  gain.connect(ctx.destination);
+
+  osc.start(time);
+  osc.stop(time + 0.055);
+}
+
+/**
+ * Plays a gentle acoustic brush/percussive cue for strumming patterns.
+ */
+export function playStrumCue(
+  time: number,
+  type: 'down' | 'up' | 'mute'
+): void {
+  const { ctx } = getAudioContext();
+  const duration = type === 'mute' ? 0.045 : 0.075;
+  const sampleCount = Math.max(1, Math.floor(ctx.sampleRate * duration));
+  const noiseBuffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
+  const data = noiseBuffer.getChannelData(0);
+
+  for (let i = 0; i < sampleCount; i++) {
+    data[i] = Math.random() * 2 - 1;
+  }
+
+  const source = ctx.createBufferSource();
+  source.buffer = noiseBuffer;
+
+  const filter = ctx.createBiquadFilter();
+  if (type === 'down') {
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(1150, time);
+    filter.frequency.exponentialRampToValueAtTime(720, time + duration);
+    filter.Q.setValueAtTime(1.4, time);
+  } else if (type === 'up') {
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(1850, time);
+    filter.frequency.exponentialRampToValueAtTime(2400, time + duration);
+    filter.Q.setValueAtTime(1.8, time);
+  } else {
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(420, time);
+    filter.Q.setValueAtTime(1.0, time);
+  }
+
+  const gain = ctx.createGain();
+  const peak = type === 'down' ? 0.19 : type === 'up' ? 0.13 : 0.22;
+  gain.gain.setValueAtTime(0.0001, time);
+  gain.gain.linearRampToValueAtTime(peak, time + 0.006);
+  gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
+
+  source.connect(filter);
+  filter.connect(gain);
+  gain.connect(ctx.destination);
+
+  source.start(time);
+  source.stop(time + duration + 0.01);
+}
+
 /**
  * Strums all 4 strings of a G-C-E-A chord naturally.
  */

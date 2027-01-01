@@ -1,7 +1,10 @@
 import { useState } from 'react';
 import { BottomNav, TabId } from './components/BottomNav';
 import { ChordsView } from './views/ChordsView';
-import { renderPlaceholder } from './views/PlaceholderViews';
+import { LearnView } from './views/LearnView';
+import { TunerView } from './views/TunerView';
+import { ToolsView } from './views/ToolsView';
+import { SongsView } from './views/SongsView';
 
 const TAB_TITLES: Record<TabId, { heading: string; subtitle: string }> = {
   learn: {
@@ -28,7 +31,13 @@ const TAB_TITLES: Record<TabId, { heading: string; subtitle: string }> = {
 
 export function App() {
   const [activeTab, setActiveTab] = useState<TabId>('chords');
+  const [focusedChordId, setFocusedChordId] = useState<string | null>(null);
   const currentMeta = TAB_TITLES[activeTab];
+
+  const handleOpenChord = (chordId: string) => {
+    setFocusedChordId(chordId);
+    setActiveTab('chords');
+  };
 
   return (
     <div className="min-h-screen bg-obsidian text-ivory">
@@ -65,11 +74,18 @@ export function App() {
 
       {/* Main content */}
       <main className="relative z-10 mx-auto w-full max-w-4xl px-5 pb-32 pt-3 sm:px-6">
-        {activeTab === 'chords' ? (
-          <ChordsView />
-        ) : (
-          renderPlaceholder(activeTab, () => setActiveTab('chords'))
+        {activeTab === 'chords' && (
+          <ChordsView initialChordId={focusedChordId} />
         )}
+        {activeTab === 'learn' && (
+          <LearnView
+            onOpenChord={handleOpenChord}
+            onNavigateTab={setActiveTab}
+          />
+        )}
+        {activeTab === 'tuner' && <TunerView />}
+        {activeTab === 'tools' && <ToolsView />}
+        {activeTab === 'songs' && <SongsView />}
       </main>
 
       {/* Floating bottom navigation dock */}

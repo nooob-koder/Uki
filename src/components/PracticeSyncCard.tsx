@@ -134,7 +134,7 @@ export function PracticeSyncCard({
                 key={mins}
                 type="button"
                 onClick={() => onLogMinutes(mins)}
-                className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-hairline bg-obsidian px-3 py-1 font-mono text-xs tabular-nums text-ivory transition-colors hover:border-spruce/70 hover:text-amberGlow active:scale-[0.97]"
+                className="inline-flex h-7 items-center justify-center gap-1 whitespace-nowrap rounded-full border border-hairline bg-obsidian px-3 font-mono text-xs tabular-nums text-ivory transition-colors hover:border-spruce/70 hover:text-amberGlow active:scale-[0.97]"
               >
                 <Plus className="h-3 w-3 text-spruce" />
                 {mins}m
@@ -221,12 +221,12 @@ export function PracticeSyncCard({
                   placeholder="UKI-4821"
                   aria-label="Sync code"
                   maxLength={24}
-                  className="w-full rounded-xl border border-hairline bg-obsidian px-3 py-2 font-mono text-xs tracking-wider text-ivory placeholder:text-stoneDim/60 focus:border-spruce/80 focus:outline-none"
+                  className="h-9 w-full rounded-xl border border-hairline bg-obsidian px-3 font-mono text-xs tracking-wider text-ivory placeholder:text-stoneDim/60 focus:border-spruce/80 focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={handleGenerate}
-                  className="shrink-0 whitespace-nowrap rounded-xl border border-hairline bg-obsidian px-3 py-2 text-xs font-medium text-stoneMuted transition-colors hover:border-stoneDim hover:text-ivory"
+                  className="inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-xl border border-hairline bg-obsidian px-3 text-xs font-medium text-stoneMuted transition-colors hover:border-stoneDim hover:text-ivory"
                 >
                   New
                 </button>
@@ -282,7 +282,7 @@ export function PracticeSyncCard({
                 <button
                   type="submit"
                   disabled={isSyncing}
-                  className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-spruce px-4 py-1.5 text-xs font-medium text-obsidian transition-colors hover:bg-amberGlow disabled:opacity-60 active:scale-[0.98]"
+                  className="inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-spruce px-4 text-xs font-medium text-obsidian transition-colors hover:bg-amberGlow disabled:opacity-60 active:scale-[0.98]"
                 >
                   <RefreshCw
                     className={`h-3.5 w-3.5 ${isSyncing ? 'animate-spin' : ''}`}

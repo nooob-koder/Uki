@@ -152,7 +152,7 @@ export function ChordsView({ initialChordId = null }: ChordsViewProps) {
               <button
                 type="button"
                 onClick={() => triggerStrum(selectedChord, 'down')}
-                className="inline-flex items-center gap-2 rounded-full bg-spruce px-5 py-2.5 text-sm font-medium text-obsidian transition-colors hover:bg-amberGlow active:scale-[0.98]"
+                className="inline-flex h-10 items-center gap-2 rounded-full bg-spruce px-5 text-sm font-medium text-obsidian transition-colors hover:bg-amberGlow active:scale-[0.98]"
               >
                 <Volume2 className="h-4 w-4" strokeWidth={2.2} />
                 Strum {selectedChord.name}
@@ -161,7 +161,7 @@ export function ChordsView({ initialChordId = null }: ChordsViewProps) {
               <button
                 type="button"
                 onClick={() => triggerStrum(selectedChord, 'up')}
-                className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-obsidian px-4 py-2.5 text-sm font-medium text-ivory transition-colors hover:border-stoneDim active:scale-[0.98]"
+                className="inline-flex h-10 items-center gap-1.5 rounded-full border border-hairline bg-obsidian px-4 text-sm font-medium text-ivory transition-colors hover:border-stoneDim active:scale-[0.98]"
               >
                 Upstroke
                 <ArrowUp className="h-3.5 w-3.5 text-stoneMuted" strokeWidth={2} />
@@ -175,7 +175,7 @@ export function ChordsView({ initialChordId = null }: ChordsViewProps) {
       {/* Filter bar — single horizontal row, scrollable on narrow viewports */}
       <div className="flex flex-nowrap items-center justify-between gap-2 overflow-x-auto pb-1">
         <div
-          className="inline-flex shrink-0 flex-nowrap rounded-full border border-hairline bg-charcoal p-1"
+          className="inline-flex h-10 shrink-0 flex-nowrap items-center rounded-full border border-hairline bg-charcoal p-1"
           role="tablist"
           aria-label="Filter chords by type"
         >
@@ -188,7 +188,7 @@ export function ChordsView({ initialChordId = null }: ChordsViewProps) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setCategory(item.id)}
-                className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium transition-colors sm:px-3.5 ${
+                className={`inline-flex h-8 items-center whitespace-nowrap rounded-full px-3 text-xs font-medium transition-colors sm:px-3.5 ${
                   active
                     ? 'bg-hairline text-ivory'
                     : 'text-stoneMuted hover:text-ivory'
@@ -204,7 +204,7 @@ export function ChordsView({ initialChordId = null }: ChordsViewProps) {
           type="button"
           onClick={() => setShowFingers((prev) => !prev)}
           aria-pressed={showFingers}
-          className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors sm:px-3.5 ${
+          className={`inline-flex h-10 shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border px-3.5 text-xs font-medium transition-colors ${
             showFingers
               ? 'border-spruce/40 bg-spruce/10 text-amberGlow'
               : 'border-hairline bg-charcoal text-stoneMuted hover:text-ivory'

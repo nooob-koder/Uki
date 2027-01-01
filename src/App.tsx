@@ -4,7 +4,6 @@ import { BottomNav, TabId } from './components/BottomNav';
 import { ChordsView } from './views/ChordsView';
 import { LearnView } from './views/LearnView';
 import { TunerView } from './views/TunerView';
-import { ToolsView } from './views/ToolsView';
 import { SongsView } from './views/SongsView';
 import { InstallBanner } from './components/InstallBanner';
 
@@ -20,10 +19,6 @@ const TAB_TITLES: Record<TabId, { heading: string; subtitle: string }> = {
   tuner: {
     heading: 'Tuner',
     subtitle: 'Open Strings',
-  },
-  tools: {
-    heading: 'Tools',
-    subtitle: 'Rhythm & Drills',
   },
   songs: {
     heading: 'Songs',
@@ -93,7 +88,6 @@ export function App() {
                 />
               )}
               {activeTab === 'tuner' && <TunerView />}
-              {activeTab === 'tools' && <ToolsView />}
               {activeTab === 'songs' && <SongsView />}
             </motion.div>
           </AnimatePresence>

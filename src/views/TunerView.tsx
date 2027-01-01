@@ -209,11 +209,11 @@ export function TunerView() {
               </span>
             </div>
 
-            <div className="inline-flex rounded-full border border-hairline bg-obsidian p-1">
+            <div className="inline-flex h-9 items-center rounded-full border border-hairline bg-obsidian p-1">
               <button
                 type="button"
                 onClick={() => setMode('auto')}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+                className={`inline-flex h-7 items-center gap-1.5 rounded-full px-3 text-xs font-medium transition-colors ${
                   mode === 'auto'
                     ? 'bg-hairline text-ivory'
                     : 'text-stoneDim hover:text-stoneMuted'
@@ -225,7 +225,7 @@ export function TunerView() {
               <button
                 type="button"
                 onClick={() => setMode('manual')}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+                className={`inline-flex h-7 items-center gap-1.5 rounded-full px-3 text-xs font-medium transition-colors ${
                   mode === 'manual'
                     ? 'bg-hairline text-amberGlow'
                     : 'text-stoneDim hover:text-stoneMuted'
@@ -351,7 +351,7 @@ export function TunerView() {
                 <button
                   type="button"
                   onClick={stopListening}
-                  className="inline-flex items-center gap-2 rounded-full border border-hairline bg-obsidian px-6 py-2.5 text-sm font-medium text-ivory transition-colors hover:border-stoneDim active:scale-[0.98]"
+                  className="inline-flex h-10 items-center gap-2 rounded-full border border-hairline bg-obsidian px-6 text-sm font-medium text-ivory transition-colors hover:border-stoneDim active:scale-[0.98]"
                 >
                   <MicOff className="h-4 w-4 text-spruce" />
                   Stop Tuner
@@ -361,7 +361,7 @@ export function TunerView() {
                   type="button"
                   onClick={startListening}
                   disabled={status === 'requesting'}
-                  className="inline-flex items-center gap-2 rounded-full bg-spruce px-6 py-2.5 text-sm font-medium text-obsidian transition-colors hover:bg-amberGlow disabled:opacity-60 active:scale-[0.98]"
+                  className="inline-flex h-10 items-center gap-2 rounded-full bg-spruce px-6 text-sm font-medium text-obsidian transition-colors hover:bg-amberGlow disabled:opacity-60 active:scale-[0.98]"
                 >
                   <Mic className="h-4 w-4" strokeWidth={2.2} />
                   {status === 'requesting'

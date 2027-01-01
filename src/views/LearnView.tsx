@@ -108,7 +108,6 @@ export function LearnView({ onOpenChord, onNavigateTab }: LearnViewProps) {
     const labels: Record<Exclude<TabId, 'learn'>, string> = {
       chords: 'Open Chord Library',
       tuner: 'Open Live Tuner',
-      tools: 'Open Metronome & Strumming',
       songs: 'Open Song Sheets',
     };
     const target = lesson.suggestedTab;
@@ -116,7 +115,7 @@ export function LearnView({ onOpenChord, onNavigateTab }: LearnViewProps) {
       <button
         type="button"
         onClick={() => onNavigateTab(target)}
-        className="inline-flex items-center gap-1.5 text-xs font-medium text-amberGlow transition-colors hover:text-ivory"
+        className="inline-flex h-9 items-center gap-1.5 text-xs font-medium text-amberGlow transition-colors hover:text-ivory"
       >
         {labels[target]}
         <ArrowRight className="h-3.5 w-3.5" />
@@ -277,7 +276,7 @@ export function LearnView({ onOpenChord, onNavigateTab }: LearnViewProps) {
                           key={chordId}
                           type="button"
                           onClick={() => handleChordTap(chordId)}
-                          className="rounded-full border border-hairline bg-obsidian px-3.5 py-1 font-display text-sm font-semibold text-ivory transition-colors hover:border-amberGlow/70 hover:text-amberGlow"
+                          className="inline-flex h-7 items-center rounded-full border border-hairline bg-obsidian px-3.5 font-display text-sm font-semibold text-ivory transition-colors hover:border-amberGlow/70 hover:text-amberGlow"
                         >
                           {chordId}
                         </button>
@@ -290,7 +289,7 @@ export function LearnView({ onOpenChord, onNavigateTab }: LearnViewProps) {
                     <button
                       type="button"
                       onClick={() => toggleComplete(lesson.id)}
-                      className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium transition-colors active:scale-[0.98] ${
+                      className={`inline-flex h-9 items-center gap-2 rounded-full px-4 text-xs font-medium transition-colors active:scale-[0.98] ${
                         isCompleted
                           ? 'border border-amberGlow/50 bg-amberGlow/15 text-amberGlow'
                           : 'bg-spruce text-obsidian hover:bg-amberGlow'

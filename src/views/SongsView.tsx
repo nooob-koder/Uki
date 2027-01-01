@@ -248,7 +248,7 @@ export function SongsView() {
             <button
               type="button"
               onClick={() => setIsScrolling((prev) => !prev)}
-              className="inline-flex items-center gap-2 rounded-full bg-spruce px-5 py-2.5 text-sm font-medium text-obsidian transition-colors hover:bg-amberGlow active:scale-[0.98]"
+              className="inline-flex h-10 items-center gap-2 rounded-full bg-spruce px-5 text-sm font-medium text-obsidian transition-colors hover:bg-amberGlow active:scale-[0.98]"
             >
               {isScrolling ? (
                 <>
@@ -268,8 +268,8 @@ export function SongsView() {
         {/* Transpose, Speed & Font Size Row */}
         <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-hairline pt-4">
           {/* Transpose */}
-          <div className="flex items-center gap-1.5 rounded-full border border-hairline bg-obsidian px-2 py-1">
-            <span className="pl-2 font-mono text-[11px] text-stoneDim">
+          <div className="inline-flex h-9 items-center gap-1 rounded-full border border-hairline bg-obsidian px-1.5">
+            <span className="pl-2 pr-0.5 font-mono text-[11px] text-stoneDim">
               Key
             </span>
             <button
@@ -304,14 +304,14 @@ export function SongsView() {
           </div>
 
           {/* Font Size */}
-          <div className="inline-flex items-center rounded-full border border-hairline bg-obsidian p-1">
+          <div className="inline-flex h-9 items-center rounded-full border border-hairline bg-obsidian p-1">
             <Type className="ml-2 mr-1 h-3.5 w-3.5 text-stoneDim" />
             {(['sm', 'md', 'lg'] as FontScale[]).map((size) => (
               <button
                 key={size}
                 type="button"
                 onClick={() => setFontScale(size)}
-                className={`rounded-full px-2.5 py-1 font-mono text-[11px] font-medium transition-colors ${
+                className={`inline-flex h-7 items-center justify-center rounded-full px-2.5 font-mono text-[11px] font-medium transition-colors ${
                   fontScale === size
                     ? 'bg-hairline text-ivory'
                     : 'text-stoneDim hover:text-stoneMuted'
@@ -323,7 +323,7 @@ export function SongsView() {
           </div>
 
           {/* Scroll Speed */}
-          <div className="flex items-center gap-2 rounded-full border border-hairline bg-obsidian px-3 py-1.5">
+          <div className="inline-flex h-9 items-center gap-2 rounded-full border border-hairline bg-obsidian px-3">
             <span className="font-mono text-[11px] text-stoneDim">Speed</span>
             <input
               type="range"
@@ -354,7 +354,7 @@ export function SongsView() {
                 key={chordName}
                 type="button"
                 onClick={() => handleChordPreview(chordName)}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-xs font-medium transition-colors ${
+                className={`inline-flex h-7 items-center gap-1.5 rounded-full border px-3 font-mono text-xs font-medium transition-colors ${
                   active
                     ? 'border-amberGlow bg-spruce/20 text-amberGlow'
                     : 'border-hairline bg-obsidian text-ivory hover:border-spruce/60 hover:text-amberGlow'

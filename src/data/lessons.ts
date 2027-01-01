@@ -8,7 +8,7 @@ export interface LessonStep {
   checklist: string[];
   practiceGoal: string;
   chords: string[];
-  suggestedTab?: 'chords' | 'tuner' | 'tools' | 'songs';
+  suggestedTab?: 'chords' | 'tuner' | 'songs';
 }
 
 export const LESSONS: LessonStep[] = [
@@ -82,7 +82,7 @@ export const LESSONS: LessonStep[] = [
     ],
     practiceGoal: 'Count how many clean C ↔ G switches you can make in 60 seconds.',
     chords: ['C', 'G', 'Am', 'F'],
-    suggestedTab: 'tools',
+    suggestedTab: 'chords',
   },
   {
     id: 'day-5-strumming-groove',
@@ -93,7 +93,7 @@ export const LESSONS: LessonStep[] = [
     summary:
       'Keep your right hand moving down and up on every beat—the groove comes from choosing which strokes touch the strings.',
     checklist: [
-      'Open Tools and start the metronome around 76–84 BPM in 4/4 time.',
+      'Keep a steady count around 76–84 BPM in 4/4 time and tap your foot on each beat.',
       'Practice the relaxed Island Strum: D – D U – U D U.',
       'Use your index nail lightly on downstrokes and the pad on upstrokes.',
       'Stay looped on C → G → Am → F until your hand moves automatically.',

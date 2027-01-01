@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
 import { motion, useMotionValue, useTransform } from 'framer-motion';
-import { BookOpen, Grid2X2, Gauge, Music, SlidersHorizontal } from 'lucide-react';
+import { BookOpen, Grid2X2, Gauge, Music } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
-export type TabId = 'learn' | 'chords' | 'tuner' | 'tools' | 'songs';
+export type TabId = 'learn' | 'chords' | 'tuner' | 'songs';
 
 export interface NavItem {
   id: TabId;
@@ -15,7 +15,6 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'learn', label: 'Learn', icon: BookOpen },
   { id: 'chords', label: 'Chords', icon: Grid2X2 },
   { id: 'tuner', label: 'Tuner', icon: Gauge },
-  { id: 'tools', label: 'Tools', icon: SlidersHorizontal },
   { id: 'songs', label: 'Songs', icon: Music },
 ];
 
@@ -25,8 +24,8 @@ interface BottomNavProps {
 }
 
 const SCRUB_DISTANCE_PX = 120;
-const DOCK_EXPANDED_PX = 296;
-const DOCK_COMPACT_PX = 210;
+const DOCK_EXPANDED_PX = 264;
+const DOCK_COMPACT_PX = 188;
 
 // Module-level persistence so compaction state survives tab switches cleanly.
 let persistedCompactProgress = 0;
@@ -37,7 +36,7 @@ export function BottomNav({ activeTab, onSelect }: BottomNavProps) {
     NAV_ITEMS.findIndex((item) => item.id === activeTab)
   );
 
-  // Zero-latency scroll-scrubbed motion value (0 = expanded 296px, 1 = compact 210px)
+  // Zero-latency scroll-scrubbed motion value (0 = expanded 264px, 1 = compact 188px)
   const compactProgress = useMotionValue(persistedCompactProgress);
 
   const dockWidth = useTransform(
@@ -88,7 +87,7 @@ export function BottomNav({ activeTab, onSelect }: BottomNavProps) {
     >
       <motion.div
         style={{ width: dockWidth, scale: dockScale }}
-        className="pointer-events-auto relative flex h-[58px] items-center rounded-full border border-hairline bg-charcoal/95 p-1.5 shadow-dock backdrop-blur-xl will-change-transform sm:min-w-[340px]"
+        className="pointer-events-auto relative flex h-[58px] items-center rounded-full border border-hairline bg-charcoal/95 p-1.5 shadow-dock backdrop-blur-xl will-change-transform sm:min-w-[300px]"
       >
         {/* Horizontal-only sliding active pill (zero vertical jump) */}
         <div
@@ -96,7 +95,7 @@ export function BottomNav({ activeTab, onSelect }: BottomNavProps) {
           className="pointer-events-none absolute inset-1.5 overflow-hidden rounded-full"
         >
           <motion.span
-            className="block h-full w-1/5 rounded-full bg-hairline/95 will-change-transform"
+            className="block h-full w-1/4 rounded-full bg-hairline/95 will-change-transform"
             initial={false}
             animate={{ x: `${activeIndex * 100}%` }}
             transition={{

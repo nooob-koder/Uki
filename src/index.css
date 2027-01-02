@@ -13,6 +13,8 @@
     min-height: 100%;
     background-color: #000000;
     color: #fafaf9;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
 
   body {
@@ -30,23 +32,20 @@
   }
 }
 
-/* Subtle custom scrollbar for dark surfaces */
+/* Hide root & strip scrollbars while preserving smooth scrolling */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 0;
+  height: 0;
+  display: none;
 }
 
-::-webkit-scrollbar-track {
-  background: #000000;
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #292524;
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #44403c;
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Tactile strum ripple */

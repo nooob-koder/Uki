@@ -130,15 +130,9 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-obsidian text-ivory">
-        {/* Subtle top warm spruce vignette */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-x-0 top-0 h-64 bg-[radial-gradient(ellipse_at_top,rgba(217,119,6,0.08),transparent_65%)]"
-        />
-
         {/* Minimal top header matching phone status bar (#0C0A09 charcoal) */}
         <header className="relative z-10 w-full border-b border-hairline/70 bg-charcoal">
-          <div className="mx-auto flex w-full max-w-4xl items-center px-5 pb-3.5 pt-[max(1.1rem,env(safe-area-inset-top))] sm:px-6 sm:pt-6">
+          <div className="mx-auto flex w-full max-w-4xl items-center px-5 pb-4 pt-[max(1rem,env(safe-area-inset-top))] sm:px-6 sm:pt-6">
             <div className="flex items-center gap-3">
               <div className="h-9 w-9 shrink-0 overflow-hidden rounded-full border border-hairline bg-obsidian">
                 <img
@@ -151,7 +145,7 @@ export function App() {
                 <h1 className="font-display text-xl font-semibold tracking-tight text-ivory">
                   Uki
                 </h1>
-                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-stoneDim">
+                <p className="mt-0.5 font-mono text-[11px] text-stoneDim">
                   {currentMeta.heading} · {currentMeta.subtitle}
                 </p>
               </div>

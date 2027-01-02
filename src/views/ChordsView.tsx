@@ -61,12 +61,6 @@ export function ChordsView({ initialChordId = null }: ChordsViewProps) {
         aria-label="Selected chord"
         className="relative overflow-hidden rounded-3xl border border-hairline bg-charcoal p-5 sm:p-7"
       >
-        {/* Subtle radial spruce warmth behind active chord */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-16 -top-16 h-52 w-52 rounded-full bg-spruce/10 blur-3xl"
-        />
-
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={selectedChord.id}
@@ -95,7 +89,7 @@ export function ChordsView({ initialChordId = null }: ChordsViewProps) {
             <div>
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-spruce">
+                  <span className="font-mono text-[11px] text-spruce">
                     {selectedChord.difficulty}
                   </span>
                   <div className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
@@ -138,7 +132,7 @@ export function ChordsView({ initialChordId = null }: ChordsViewProps) {
                       <span className="font-mono text-xs font-medium text-ivory">
                         {selectedChord.notes[idx]}
                       </span>
-                      <span className="text-[10px] text-stoneDim">
+                      <span className="text-[11px] text-stoneDim">
                         {fret === 0 ? 'open' : `fret ${fret}`}
                       </span>
                     </button>

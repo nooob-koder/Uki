@@ -87,7 +87,7 @@ export function BottomNav({ activeTab, onSelect }: BottomNavProps) {
     >
       <motion.div
         style={{ width: dockWidth, scale: dockScale }}
-        className="pointer-events-auto relative flex h-[58px] items-center rounded-full border border-hairline bg-charcoal/95 p-1.5 shadow-dock backdrop-blur-xl will-change-transform sm:min-w-[300px]"
+        className="pointer-events-auto relative flex h-[56px] items-center rounded-full border border-hairline bg-charcoal/95 p-1.5 shadow-dock backdrop-blur-xl will-change-transform sm:min-w-[300px]"
       >
         {/* Horizontal-only sliding active pill (zero vertical jump) */}
         <div
@@ -133,7 +133,7 @@ export function BottomNav({ activeTab, onSelect }: BottomNavProps) {
               </motion.span>
               <motion.span
                 style={{ opacity: labelOpacity, y: labelY }}
-                className="mt-0.5 text-[10px] font-medium leading-none tracking-tight will-change-transform"
+                className="mt-0.5 text-[11px] font-medium leading-none tracking-tight will-change-transform"
               >
                 {label}
               </motion.span>

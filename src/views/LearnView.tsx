@@ -135,16 +135,16 @@ export function LearnView({ onOpenChord, onNavigateTab }: LearnViewProps) {
       <section className="rounded-3xl border border-hairline bg-charcoal p-5 sm:p-7">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-spruce">
+            <span className="font-mono text-[11px] text-spruce">
               5-Day Starter Path
             </span>
             <h2 className="mt-1 font-display text-3xl font-semibold tracking-tight text-ivory sm:text-4xl">
-              From open strings to your first song.
+              From open strings to your first song
             </h2>
           </div>
 
           <div className="text-right">
-            <div className="font-display text-3xl font-semibold leading-none text-amberGlow">
+            <div className="font-display text-3xl font-semibold leading-none tabular-nums text-amberGlow">
               {completedCount}
               <span className="text-stoneDim">/{totalCount}</span>
             </div>
